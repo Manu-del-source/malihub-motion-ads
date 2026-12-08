@@ -721,6 +721,14 @@ def main():
     else:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "copy", "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(final)], check=True)
         silent.unlink()
+    # Produce the promised review assets and platform-ready copy.
+    cover_time = sum(float(c["duration"]) for c in chapters[:2]) + float(chapters[2]["duration"]) * 0.7
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(cover_time), "-i", str(final), "-frames:v", "1", str(args.out_dir / "cover.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(final), "-vf", f"fps=12/{real},scale=270:338,tile=4x3", "-frames:v", "1", str(args.out_dir / "contact_sheet.jpg")], check=True)
+    L = job["listing"]
+    caption = f'{L["name"]} | {L["price"]}\nExplore the listing on MaliHub Kenya.\n{job.get("listing_url", "https://www.malihubke.online")}\n'
+    for platform in ("facebook", "x", "instagram", "tiktok"):
+        (args.out_dir / f"{platform}.txt").write_text(caption, encoding="utf-8")
     print(f"OK {final} {real:.2f}s {W}x{H} {FPS}fps")
 
 
