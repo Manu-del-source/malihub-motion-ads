@@ -22,6 +22,10 @@ graphics. It looks like a designed film rather than a reel, and that is the poin
 Never posts. Files only. Posting to the MaliHub Kenya Facebook page needs an explicit yes for each
 post, given outside this skill.
 
+## Real footage editing
+
+Use `scripts/timeline_editor.py` for user-supplied clips or verified site capture. Read [timeline specification](references/timeline.md) for the JSON schema, trim and speed settings, colour grades, transitions and export. This standalone route does not require MotionBrag. Source audio is muted; optional licensed music is mixed with a fade. For beat-aligned cuts, analyze the selected track using beat_sync.py, explicitly inspect whether detection succeeded, and set the timeline boundaries accordingly. Never claim a fixed-grid fallback is actual beat detection.
+
 ## What it produces
 
 - `video.mp4`, 1080x1350 (4:5), 30 fps, h264 + aac, about 30 seconds
