@@ -62,14 +62,7 @@ DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
 1. Read the live listing page. Take the exact product name, KES price, seller, location, condition
    and stock. No URL or no price: ask once, then stop. Never invent a price.
 2. Download the listing's own product photo. Never substitute a stock image.
-3. Optional but better: capture the page too, so the Product chapter can hold real pixels.
-
-   ```
-   python3 scripts/capture_site.py --url <listing url> --out $DIR/raw.mp4 \
-     --hold-top 3.2 --scroll 20 --hold-bottom 3.2 --min-secs 24
-   ```
-
-   Check `capture_report.json`. Never build a chapter over a still.
+3. Keep any optional screen recordings as separate reference assets. The primary renderer uses drawn scenes and the original photo.
 4. Write `$DIR/film.json` (schema below).
 5. Render:
 
@@ -78,9 +71,9 @@ DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
    ```
 
    Takes about a minute. Writes `video.mp4`.
-6. Verify: `ffprobe` must report 1080x1350, h264, 30 fps, aac. Then sample twelve frames and look at
+6. The renderer generates a cover, contact sheet and four draft captions. Verify: `ffprobe` must report 1080x1350, h264, 30 fps, aac. Then sample twelve frames and look at
    them: no clipped type, no chapter pill out of order, playhead actually moving.
-7. Write the four caption files. Public support number is +254795787261. Never the owner's personal
+7. Review and tailor the four caption files, keeping claims factual. Public support number is +254795787261. Never the owner's personal
    number.
 
 ## film.json
@@ -91,7 +84,6 @@ DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
   "title": {"brand": "malihub", "phrase": "beat by beat."},
   "handle": "@malihubke",
   "url_display": "malihubke.online",
-  "music": "music/upbeat/upbeat-vibrant-momentum.mp3",
   "photo": "examples/jp-flask/photo.webp",
   "listing": {
     "name": "JP Flask",
@@ -115,9 +107,9 @@ DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
 - `slug` names the folder and the end card nothing else.
 - `title.brand` is the white bold line, `title.phrase` the grey line under it.
 - `handle` and `url_display` appear on the stage and the end card.
-- `music` is one mp3, relative to the repo root or absolute. Licence-cleared only.
+- `music` is optional: supply a licence-cleared MP3 relative to the working directory or absolute. Omit it for silent AAC audio.
 - `photo` is the listing's real product photo.
-- `listing` facts come only from the page. `chip` is a claim, so only use a chip the listing supports.
+- `listing` must include name and price. Optional seller, sub, location, stock and chip are omitted when unknown. Provide `listing_url` at the root for captions. Listing facts come only from the page. `chip` is a claim, so only use a chip the listing supports.
 - `chapters` order is fixed. Duration is free, but at least 2 seconds each and 25 to 35 seconds total.
 
 Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `--name` (default
