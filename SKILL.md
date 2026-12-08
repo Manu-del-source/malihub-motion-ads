@@ -139,6 +139,12 @@ Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `-
 - `scripts/motion_ad3.py` earlier 9:16 drawn-scene renderer. Its easing helpers are imported by
   `monitor_film.py`, so keep it next to it.
 - `scripts/motion_ad.py` first crop-card renderer, a fallback style: the real capture inside a card.
+- `scripts/motion_ad2.py` frame accurate version of that card style.
+- `scripts/malihub_video.py`, `scripts/edit_video.py`, `scripts/beat_sync.py` the older 9:16 caption
+  cut renderer: overlay plates, beat detection, transitions. Used by the separate
+  malihub-video-marketing skill, included here so the shared code resolves.
+- `references/motion-playbook.md` deep notes for the card styles.
+- `references/legacy-caption-style.md` the older 9:16 caption style, kept for reference.
 - `scripts/capture_site.py` mobile-viewport screen capture of a live page.
 - `scripts/music_lib.py` music manifest helper.
 
