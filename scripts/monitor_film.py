@@ -209,8 +209,8 @@ def ch_problem(ch, t, dur, img, job):
 
 
 def ch_promise(ch, t, dur, img, job):
-    img = draw_line(img, 190, [("Every seller", False)], 56, 0.10, t)
-    img = draw_line(img, 268, [("checked", True), ("before it goes live.", False)], 50, 0.34, t)
+    img = draw_line(img, 190, [("Discover products", False)], 56, 0.10, t)
+    img = draw_line(img, 268, [("on MaliHub", True)], 50, 0.34, t)
     # a check that draws itself under the line
     lay = layer()
     d = ImageDraw.Draw(lay)
@@ -224,7 +224,7 @@ def ch_promise(ch, t, dur, img, job):
         if len(seg) >= 2:
             d.line(seg, fill=a(1.0, GREEN), width=6, joint="curve")
     img = comp(img, lay)
-    img = fade_line(img, 442, "brand new, from Trendora Kenya", 26, 1.25, t, colour=MUTED)
+    img = fade_line(img, 442, job["listing"].get("seller", ""), 26, 1.25, t, colour=MUTED)
     return img
 
 
@@ -269,8 +269,8 @@ def ch_product(ch, t, dur, img, job):
     tw = w2 - pw - 44
     ry = by + 34
     rows = [
-        (L.get("name") or "JP Flask", 40, WHITE, True),
-        (L.get("sub") or "Black and white, brand new", 22, MUTED, False),
+        (L["name"], 40, WHITE, True),
+        (L.get("sub", ""), 22, MUTED, False),
     ]
     for txt, size, col, bold in rows:
         av = out_cubic((t - 0.30) / 0.36)
@@ -284,7 +284,7 @@ def ch_product(ch, t, dur, img, job):
 
     # price pill
     pa = clamp(spring((t - 0.62) / 0.42))
-    price = L.get("price") or "KES 1,299"
+    price = L["price"]
     pf = font(38)
     if pa > 0:
         pwid = text_w(d, price, pf) + 54
@@ -293,9 +293,9 @@ def ch_product(ch, t, dur, img, job):
 
     # verified chip under the price
     ca = out_cubic((t - 0.86) / 0.36)
-    if ca > 0:
+    if ca > 0 and L.get("chip"):
         cf = font(20)
-        chip = L.get("chip") or "Verified seller"
+        chip = L["chip"]
         cx2 = tx + 2
         cy2 = ry + 84
         cwid = tracked_w(d, chip.upper(), cf, 1.6) + 46
@@ -306,7 +306,7 @@ def ch_product(ch, t, dur, img, job):
     # stock line
     sa = out_cubic((t - 1.05) / 0.36)
     if sa > 0:
-        d.text((tx + 2, ry + 136), L.get("stock") or "1 in stock", font=font(21, False),
+        d.text((tx + 2, ry + 136), L.get("stock", ""), font=font(21, False),
                fill=a(sa, FAINT))
     img = comp(img, lay)
     img = fade_line(img, VH - 34, "the real listing, drawn", 19, 1.4, t, colour=FAINT,
@@ -317,6 +317,7 @@ def ch_product(ch, t, dur, img, job):
 def ch_features(ch, t, dur, img, job):
     """Search, filters, M-Pesa checkout, oversized clipped type, stat tiles."""
     L = job.get("listing", {})
+    t = t * 10 / dur
     cut1, cut2, cut3 = 2.55, 5.30, 7.75
 
     if t < cut1:
@@ -329,7 +330,7 @@ def ch_features(ch, t, dur, img, job):
         if sp > 0.6:
             d.ellipse((bx + 28, by + 30, bx + 44, by + 46), outline=a(0.8, MUTED), width=3)
             d.line([(bx + 42, by + 44), (bx + 50, by + 52)], fill=a(0.8, MUTED), width=3)
-            q = "flask"
+            q = L["name"][:40]
             n = int(clamp((t - 0.35) / 0.7) * len(q) + 0.0001)
             d.text((bx + 68, by + 22), q[:n], font=font(28), fill=a(1, WHITE))
             if int(t * 3) % 2 == 0 and t < 1.5:
@@ -343,7 +344,7 @@ def ch_features(ch, t, dur, img, job):
             av = out_cubic((t - 0.7 - i * 0.09) / 0.3)
             if av <= 0:
                 continue
-            on = (c == "Home" and t > 1.5)
+            on = (c == "All" and t > 1.5)
             f = font(20)
             cwid = text_w(d, c, f) + 44
             fillc = a(0.92 * av, AMBER) if on else a(0.72 * av, PANEL2)
@@ -360,11 +361,11 @@ def ch_features(ch, t, dur, img, job):
                  (*PANEL2, int(235 * ra)), (*STROKE, int(200 * ra)), 2)
             d.rounded_rectangle((rx + 14, ry2 + 14 + (1 - ra) * 20, rx + 110, ry2 + 106 + (1 - ra) * 20),
                                 radius=12, fill=a(0.85 * ra, AMBER_DEEP))
-            d.text((rx + 126, ry2 + 26 + (1 - ra) * 20), L.get("name") or "JP Flask",
+            d.text((rx + 126, ry2 + 26 + (1 - ra) * 20), L["name"],
                    font=font(26), fill=a(ra, WHITE))
-            d.text((rx + 126, ry2 + 66 + (1 - ra) * 20), L.get("price") or "KES 1,299",
+            d.text((rx + 126, ry2 + 66 + (1 - ra) * 20), L["price"],
                    font=font(22), fill=a(ra, AMBER))
-            d.text((rx + 640 - 150, ry2 + 66 + (1 - ra) * 20), "Nairobi", font=font(20, False),
+            d.text((rx + 640 - 150, ry2 + 66 + (1 - ra) * 20), L.get("location", "")[:18], font=font(20, False),
                    fill=a(ra, MUTED))
         img = comp(img, lay)
 
@@ -382,9 +383,9 @@ def ch_features(ch, t, dur, img, job):
         card(d, (px, py, px + w2, py + h2), 24, (*PANEL, 255), (*STROKE, 255), 2)
         d.text((px + 34, py + 26), "Checkout", font=font(30), fill=a(1, WHITE))
         d.line([(px + 34, py + 74), (px + w2 - 34, py + 74)], fill=a(0.5, STROKE), width=2)
-        rows = [("Item", L.get("name") or "JP Flask"),
-                ("Amount", L.get("price") or "KES 1,299"),
-                ("Seller", L.get("seller") or "Trendora Kenya")]
+        rows = [("Item", L["name"]),
+                ("Amount", L["price"]),
+                ("Seller", L.get("seller", ""))]
         ry = py + 96
         for i, (k, v) in enumerate(rows):
             av = out_cubic((tt - 0.30 - i * 0.10) / 0.3)
@@ -406,7 +407,7 @@ def ch_features(ch, t, dur, img, job):
             bwd = w2 - 68
             rrect(d, (px + 34, py + h2 - 66, px + 34 + bwd * lerp(0.5, 1.0, ba), py + h2 - 20),
                   23, a(ba, AMBER))
-            lbl = "Pay " + (L.get("price") or "KES 1,299")
+            lbl = "Pay " + (L["price"])
             lw = text_w(d, lbl, font(24))
             d.text((px + w2 / 2 - lw / 2, py + h2 - 56), lbl, font=font(24), fill=a(ba, DARK_TEXT))
         img = comp(img, lay)
@@ -436,7 +437,7 @@ def ch_features(ch, t, dur, img, job):
         tt = t - cut3
         lay = layer()
         d = ImageDraw.Draw(lay)
-        tiles = [("Verified", "sellers, every one"), ("M-Pesa", "checkout, Kenya ready"),
+        tiles = [("Browse", "marketplace listings"), ("M-Pesa", "checkout, Kenya ready"),
                  ("Real", "support when it matters")]
         tw3, gap = 268, 20
         total = tw3 * 3 + gap * 2
@@ -459,7 +460,7 @@ def ch_features(ch, t, dur, img, job):
 
 def ch_payoff(ch, t, dur, img, job):
     L = job.get("listing", {})
-    price = L.get("price") or "KES 1,299"
+    price = L["price"]
     cx, cy = VW / 2, 196
     # ring
     ra = out_cubic((t - 0.10) / 0.5)
@@ -490,8 +491,8 @@ def ch_payoff(ch, t, dur, img, job):
         seg = pts[:2] if tp < 0.66 else pts
         d.line(seg, fill=a(1, GREEN), width=5, joint="curve")
     img = comp(img, lay)
-    img = fade_line(img, 384, "Payment confirmed", 34, 1.45, t, colour=WHITE, bold=True)
-    img = fade_line(img, 440, "Trendora Kenya, 1 in stock", 22, 1.7, t, colour=MUTED)
+    img = fade_line(img, 384, "Explore this listing", 34, 1.45, t, colour=WHITE, bold=True)
+    img = fade_line(img, 440, L.get("stock", ""), 22, 1.7, t, colour=MUTED)
     return img
 
 
@@ -522,7 +523,7 @@ def ch_outro(ch, t, dur, img, job):
         rrect(d, (bx, by, bx + bw, by + 66), 33, a(pa, WHITE))
         d.text((bx + 38, by + 15), url, font=uf, fill=a(pa, (14, 14, 18)))
         img = comp(img, lay)
-    img = fade_line(img, 452, "verified sellers, pay with M-Pesa", 22, 0.72, t, colour=MUTED)
+    img = fade_line(img, 452, "Explore more on MaliHub Kenya", 22, 0.72, t, colour=MUTED)
     return img
 
 
@@ -630,6 +631,23 @@ def load_photo(path):
     return im
 
 
+def validate_job(job):
+    import re
+    L = job.get("listing", {})
+    if not isinstance(L.get("name"), str) or not L["name"].strip():
+        raise ValueError("Listing name is required")
+    if not re.fullmatch(r"KES (?:0|[1-9]\d{0,2}(?:,\d{3})*)", str(L.get("price", ""))):
+        raise ValueError("Provide a verified price in KES with thousands separators")
+    chapters = job.get("chapters", [])
+    if [c.get("type") for c in chapters] != list(CHAPTERS):
+        raise ValueError("Six chapters in the documented order are required")
+    durations = [float(c["duration"]) for c in chapters]
+    if any(not math.isfinite(d) or d < 2 for d in durations) or not 25 <= sum(durations) <= 35:
+        raise ValueError("Chapters must be at least 2 seconds; total 25 to 35 seconds")
+    if job.get("music") and not Path(job["music"]).is_file():
+        raise ValueError("Configured music file is missing; omit music for silent audio")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("job", type=Path)
@@ -641,7 +659,10 @@ def main():
 
     job = json.loads(args.job.read_text())
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    validate_job(job)
     job["_photo"] = load_photo(job.get("photo"))
+    if job["_photo"] is None:
+        raise ValueError("The real listing photo is required")
 
     chapters = job["chapters"]
     total = sum(float(c["duration"]) for c in chapters)
@@ -681,7 +702,8 @@ def main():
         gt += dur
 
     enc.stdin.close()
-    enc.wait()
+    if enc.wait() != 0:
+        raise RuntimeError("FFmpeg video encoding failed")
     real = frames / FPS
 
     music = job.get("music")
@@ -697,7 +719,8 @@ def main():
              "-shortest", "-movflags", "+faststart", str(final)], check=True)
         silent.unlink(missing_ok=True)
     else:
-        silent.replace(final)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-c:v", "copy", "-c:a", "aac", "-shortest", "-movflags", "+faststart", str(final)], check=True)
+        silent.unlink()
     print(f"OK {final} {real:.2f}s {W}x{H} {FPS}fps")
 
 
