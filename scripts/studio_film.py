@@ -67,6 +67,15 @@ def frame(job, photo, size, scene, t):
     if scene == 0:
         text(d,"Find your next",m,int(h*.31+(1-p)*70*u),w-2*m,94*u,fg)
         text(d,"favourite.",m,int(h*.41+(1-p)*70*u),w-2*m,118*u,accent)
+    elif style == "editorial" and scene == 2:
+        facts = job.get("features") or [L.get("sub") or "Discover more"]
+        index = min(len(facts)-1, int(t/1.4))
+        local = ease((t % 1.4)/.35)
+        yy = int(h*.39+(1-local)*50*u)
+        d.line((m,int(h*.32),w-m,int(h*.32)), fill=accent,width=max(1,int(2*u)))
+        text(d,f"{index+1:02}",m,int(h*.23),w-2*m,37*u,accent)
+        text(d,facts[index],m,yy,w-2*m,100*u,fg)
+        text(d,L["name"],m,int(h*.64),w-2*m,44*u,fg,False)
     elif scene in (1,2):
         # Slow push plus floating photograph with soft shadow; not true 3D.
         zoom = .90+.10*ease(t/2)
