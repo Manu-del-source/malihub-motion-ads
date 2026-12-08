@@ -1,0 +1,24 @@
+{
+  "slug": "jp-flask",
+  "title": {"brand": "malihub", "phrase": "beat by beat."},
+  "handle": "@malihubke",
+  "url_display": "malihubke.online",
+  "music": "malihub-skill/music/upbeat/upbeat-vibrant-momentum.mp3",
+  "photo": "output/malihub-motion-2026-12-08/jp-flask/photo.webp",
+  "listing": {
+    "name": "JP Flask",
+    "sub": "Black and white, brand new",
+    "price": "KES 1,299",
+    "seller": "Trendora Kenya",
+    "stock": "1 in stock, Nairobi",
+    "chip": "Verified seller"
+  },
+  "chapters": [
+    {"name": "Problem", "type": "problem", "duration": 5.0},
+    {"name": "Promise", "type": "promise", "duration": 3.0},
+    {"name": "Product", "type": "product", "duration": 5.0},
+    {"name": "Features", "type": "features", "duration": 10.0},
+    {"name": "Payoff", "type": "payoff", "duration": 4.0},
+    {"name": "Outro", "type": "outro", "duration": 4.0}
+  ]
+}

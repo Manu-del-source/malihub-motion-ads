@@ -1,0 +1,154 @@
+---
+name: malihub-motion-ads
+description: Turn one MaliHub Kenya listing into a 30 second 4:5 motion-graphics film. A locked stage with a header, a six-pill chapter bar that scrubs in real time, and a fixed 16:9 viewport holding six drawn chapters (Problem, Promise, Product, Features, Payoff, Outro). Screen capture only where the real page matters, every other frame drawn. Never posts.
+license: MIT
+---
+
+# MaliHub Motion Ads
+
+Turns one live MaliHub Kenya listing into a finished short film, plus captions and a cover.
+
+The reference format is a "film structure" spec ad: a designed stage that never moves, a chapter bar
+that reads as a live scrubber, and a window in the middle where the whole story plays out in motion
+graphics. It looks like a designed film rather than a reel, and that is the point.
+
+Never posts. Files only. Posting to the MaliHub Kenya Facebook page needs an explicit yes for each
+post, given outside this skill.
+
+## What it produces
+
+- `video.mp4`, 1080x1350 (4:5), 30 fps, h264 + aac, about 30 seconds
+- `cover.jpg`, the frame the feed shows before anyone taps play
+- `facebook.txt`, `x.txt`, `instagram.txt`, `tiktok.txt`
+- `contact_sheet.jpg`, twelve evenly spaced frames, for checking without playing it
+
+## The stage, and why it never moves
+
+The whole film is one composition. Only the viewport changes content.
+
+- Canvas 4:5, 1080x1350. It does NOT fill a phone screen, it letterboxes on a vertical player. That
+  is deliberate: the frame is the design.
+- Header, left aligned at 6.25 percent of width: a small wide-tracked amber kicker, then the brand
+  name in white bold and a grey phrase on the line under it.
+- Viewport: exactly 16:9, 87.4 percent of frame width, horizontally centred, top edge 24 percent down
+  the frame, 12 px radius. This element never moves or resizes for the entire film.
+- Chapter bar under the viewport: six pills, each pill width exactly proportional to that chapter's
+  duration. A white playhead sweeps across in real time. The active pill is filled.
+- Footer: handle on the left, "Sound on" with a drawn speaker glyph on the right, hairline above.
+
+If the header, the viewport, the chapter bar or the footer moves, the format is broken. A locked
+stage is the whole trick.
+
+## Chapters
+
+Six, in order, with rough durations for a 31 second film:
+
+| chapter | type | seconds | job |
+|---|---|---|---|
+| Problem | problem | 5.0 | what goes wrong without this, drawn cards, no product yet |
+| Promise | promise | 3.0 | the one line that reframes it |
+| Product | product | 5.0 | the real listing: photo, name, price, verified chip |
+| Features | features | 10.0 | drawn product UI, search, checkout, stats |
+| Payoff | payoff | 4.0 | the number landing, confirmation |
+| Outro | outro | 4.0 | wordmark, URL, support line |
+
+Durations are the job's to set, but the chapter bar must always stay proportional to whatever is
+chosen. Do not equalise the pills.
+
+## Workflow
+
+DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
+
+1. Read the live listing page. Take the exact product name, KES price, seller, location, condition
+   and stock. No URL or no price: ask once, then stop. Never invent a price.
+2. Download the listing's own product photo. Never substitute a stock image.
+3. Optional but better: capture the page too, so the Product chapter can hold real pixels.
+
+   ```
+   python3 scripts/capture_site.py --url <listing url> --out $DIR/raw.mp4 \
+     --hold-top 3.2 --scroll 20 --hold-bottom 3.2 --min-secs 24
+   ```
+
+   Check `capture_report.json`. Never build a chapter over a still.
+4. Write `$DIR/film.json` (schema below).
+5. Render:
+
+   ```
+   python3 scripts/monitor_film.py $DIR/film.json --out-dir $DIR
+   ```
+
+   Takes about a minute. Writes `video.mp4`.
+6. Verify: `ffprobe` must report 1080x1350, h264, 30 fps, aac. Then sample twelve frames and look at
+   them: no clipped type, no chapter pill out of order, playhead actually moving.
+7. Write the four caption files. Public support number is +254795787261. Never the owner's personal
+   number.
+
+## film.json
+
+```json
+{
+  "slug": "jp-flask",
+  "title": {"brand": "malihub", "phrase": "beat by beat."},
+  "handle": "@malihubke",
+  "url_display": "malihubke.online",
+  "music": "music/upbeat/upbeat-vibrant-momentum.mp3",
+  "photo": "examples/jp-flask/photo.webp",
+  "listing": {
+    "name": "JP Flask",
+    "sub": "Black and white, brand new",
+    "price": "KES 1,299",
+    "seller": "Trendora Kenya",
+    "stock": "1 in stock, Nairobi",
+    "chip": "Verified seller"
+  },
+  "chapters": [
+    {"name": "Problem",  "type": "problem",  "duration": 5.0},
+    {"name": "Promise",  "type": "promise",  "duration": 3.0},
+    {"name": "Product",  "type": "product",  "duration": 5.0},
+    {"name": "Features", "type": "features", "duration": 10.0},
+    {"name": "Payoff",   "type": "payoff",   "duration": 4.0},
+    {"name": "Outro",    "type": "outro",    "duration": 4.0}
+  ]
+}
+```
+
+- `slug` names the folder and the end card nothing else.
+- `title.brand` is the white bold line, `title.phrase` the grey line under it.
+- `handle` and `url_display` appear on the stage and the end card.
+- `music` is one mp3, relative to the repo root or absolute. Licence-cleared only.
+- `photo` is the listing's real product photo.
+- `listing` facts come only from the page. `chip` is a claim, so only use a chip the listing supports.
+- `chapters` order is fixed. Duration is free, but at least 2 seconds each and 25 to 35 seconds total.
+
+Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `--name` (default
+`video.mp4`), `--fade` (music fade out, default 1.5).
+
+## Content rules
+
+- Price always KES with thousands separators: KES 1,299. Never dollars, never 24.5k.
+- Product facts come from the listing only. Condition, stock, seller, location, all copied.
+- No fake urgency, no invented discounts, no invented guarantees.
+- No narration and no person on camera. The type carries it.
+- No em dash and no en dash anywhere: code, copy, captions, files.
+- Music fades to silence over the last 1.5 seconds. The film ends in silence, not on a trailing chord.
+- Nothing here posts. Ever, unless a human says so for that one post.
+
+## Scripts
+
+- `scripts/monitor_film.py` the renderer described here. Primary path.
+- `scripts/motion_ad3.py` earlier 9:16 drawn-scene renderer. Its easing helpers are imported by
+  `monitor_film.py`, so keep it next to it.
+- `scripts/motion_ad.py` first crop-card renderer, a fallback style: the real capture inside a card.
+- `scripts/capture_site.py` mobile-viewport screen capture of a live page.
+- `scripts/music_lib.py` music manifest helper.
+
+## Requirements
+
+Python 3.10+, Pillow, ffmpeg and ffprobe on PATH, playwright and chromium for `capture_site.py`.
+DejaVu fonts. See `requirements.txt`.
+
+## Credit
+
+Format studied from @garv_fx's "FlowUp, beat by beat" concept film. This repository is an
+independent implementation of that structure for marketplace listings: it uses no asset, footage,
+font file, brand element or copy from that film.
