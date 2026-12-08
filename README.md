@@ -7,7 +7,16 @@ graphics film, plus captions and a cover.
 
 30 seconds. 1080x1350. Drawn frame by frame. No camera, no voiceover, no stock footage.
 
-## The format
+## New full-screen editor
+
+Use `scripts/studio_film.py` for original studio, editorial or seasonal ads. It accepts the listing JSON plus `style`, `format`, and an optional `features` list of verified facts. Exports 20-second H.264/AAC video, cover, contact sheet and captions in four formats. See [editing playbook](references/editing-playbook.md).
+
+```sh
+python scripts/studio_film.py job.json --out-dir out/demo --preview
+python scripts/studio_film.py job.json --out-dir out/final
+```
+
+## Original fixed-stage format
 
 A designed stage that never moves for the whole film: a header, a fixed 16:9 viewport, a six pill
 chapter bar that scrubs in real time, and a footer. All the storytelling happens inside the viewport,
