@@ -1,12 +1,19 @@
 ---
 name: malihub-motion-ads
-description: Turn one MaliHub Kenya listing into a 30 second 4:5 motion-graphics film. A locked stage with a header, a six-pill chapter bar that scrubs in real time, and a fixed 16:9 viewport holding six drawn chapters (Problem, Promise, Product, Features, Payoff, Outro). Screen capture only where the real page matters, every other frame drawn. Never posts.
-license: MIT
+description: Create and edit original MaliHub Kenya product ads, cinematic reels, typography-led promotional films, seasonal campaigns and listing walkthroughs. Choose among full-screen studio, editorial, seasonal and fixed-stage styles; use real product assets, factual copy, motion graphics, video editing, audio and multi-format exports. Never posts.
 ---
 
 # MaliHub Motion Ads
 
-Turns one live MaliHub Kenya listing into a finished short film, plus captions and a cover.
+Turn live MaliHub Kenya listings into original advertising films, captions and covers.
+
+## Choose a style before rendering
+
+Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. Default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
+
+For studio/editorial/seasonal, prepare the listing JSON below, add `style`, `format` (default 9:16), and `features` (verified facts only), then run `python scripts/studio_film.py job.json --out-dir output/final`. Use `--preview` for half-resolution review. This renderer generates a 20-second video, cover, contact sheet and four caption drafts. Inspect the result before delivery. Do not claim advanced tools are installed without checking.
+
+The following sections describe the original fixed-stage renderer, which remains available as an alternative.
 
 The reference format is a "film structure" spec ad: a designed stage that never moves, a chapter bar
 that reads as a live scrubber, and a window in the middle where the whole story plays out in motion
@@ -127,7 +134,8 @@ Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `-
 
 ## Scripts
 
-- `scripts/monitor_film.py` the renderer described here. Primary path.
+- `scripts/studio_film.py` full-screen studio, editorial and seasonal renderer.
+- `scripts/monitor_film.py` original fixed-stage renderer.
 - `scripts/motion_ad3.py` earlier 9:16 drawn-scene renderer. Its easing helpers are imported by
   `monitor_film.py`, so keep it next to it.
 - `scripts/motion_ad.py` first crop-card renderer, a fallback style: the real capture inside a card.
