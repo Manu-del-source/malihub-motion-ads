@@ -30,6 +30,16 @@ Use `scripts/audio_studio.py` for original cinematic, afro-groove, house, lofi, 
 
 Narration is optional for story campaigns and real footage only; the fixed-stage style below remains narration-free. Do not copy audio from the reference reels. Review all outputs before delivery.
 
+## Voice-over and narrated videos
+
+After rendering any video, use `scripts/voiceover.py` to add timed spoken narration and automatic music ducking. Supply a JSON job with video path and segments, each with start time (seconds), original factual text, and optionally a recorded voice file. Use backend flite with voice slt, rms, awb, kal or kal16 for offline synthetic drafts (requires FFmpeg built with libflite). For higher-quality neural voices use backend piper with a locally installed, licensed model; verify installation first. The tool rejects overlapping or overflowing lines rather than cutting off speech. Default retains and ducks the original video audio; set retain_original_audio=false to generate a new audio preset. Output video.mp4, voice.wav, mix.wav, captions.srt (also embedded as optional subtitles) and mix.json. Review pronunciation, timings, voice rights and loudness. Do not claim an offline synthetic draft sounds natural; use an authorized recorded or neural voice for premium campaigns.
+
+Example:
+```json
+{"video":"output/video.mp4","backend":"flite","voice":"slt","segments":[{"start":0.5,"text":"Better finds, closer to you."},{"start":4,"text":"Discover MaliHub Kenya."}]}
+```
+Run `python scripts/voiceover.py job.json --out-dir output/narrated`.
+
 ## Real footage editing
 
 Use `scripts/timeline_editor.py` for user-supplied clips or verified site capture. Read [timeline specification](references/timeline.md) for the JSON schema, trim and speed settings, colour grades, transitions and export. This standalone route does not require MotionBrag. Source audio is muted; optional licensed music is mixed with a fade. For beat-aligned cuts, analyze the selected track using beat_sync.py, explicitly inspect whether detection succeeded, and set the timeline boundaries accordingly. Never claim a fixed-grid fallback is actual beat detection.
