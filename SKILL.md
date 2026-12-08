@@ -22,6 +22,14 @@ graphics. It looks like a designed film rather than a reel, and that is the poin
 Never posts. Files only. Posting to the MaliHub Kenya Facebook page needs an explicit yes for each
 post, given outside this skill.
 
+## Brand campaigns and audio variation
+
+For brand films rather than individual listings, read [campaign and audio studio](references/campaign-audio.md). Use `scripts/campaign_film.py` with catalog, story or rhythm, and two to eight real product photographs. Use story for narrative launches, catalog for animated multi-product cards, and rhythm for beat-driven product swaps. Provide the real logo as PNG where possible.
+
+Use `scripts/audio_studio.py` for original cinematic, afro-groove, house, lofi, corporate, ambient, festive, sfx-only and silent audio profiles. Choose a different profile for different briefs. Six timed effects are supported: whoosh, hit, click, pop, rise and chime. Optional authorized voice recordings and licensed music can be mixed with ducking. Procedural music generates its own known beat grid; external tracks require actual beat analysis or manually verified markers. The campaign renderer automatically generates synced audio.
+
+Narration is optional for story campaigns and real footage only; the fixed-stage style below remains narration-free. Do not copy audio from the reference reels. Review all outputs before delivery.
+
 ## Real footage editing
 
 Use `scripts/timeline_editor.py` for user-supplied clips or verified site capture. Read [timeline specification](references/timeline.md) for the JSON schema, trim and speed settings, colour grades, transitions and export. This standalone route does not require MotionBrag. Source audio is muted; optional licensed music is mixed with a fade. For beat-aligned cuts, analyze the selected track using beat_sync.py, explicitly inspect whether detection succeeded, and set the timeline boundaries accordingly. Never claim a fixed-grid fallback is actual beat detection.
