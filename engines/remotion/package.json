@@ -1,0 +1,1 @@
+{"name":"commercial-motion","version":"1.0.0","private":true,"scripts":{"render":"remotion render src/index.tsx CommerceMotion","studio":"remotion studio src/index.tsx"},"dependencies":{"@remotion/cli":"4.0.549","remotion":"4.0.549","react":"19.2.0","react-dom":"19.2.0"}}
