@@ -12,6 +12,12 @@ Objects: card/device (beveled shell, optional image texture; choose dimensions m
 ## Editing discipline
 - Choose hero framing and inspect multiple intermediate frames. Avoid cropping the main product or overlapping words.
 - Use eased movement, brief accent transitions, readable holds and restrained sound effects; match cues to actual movements.
-- For masks, shape morphs, optical flow, depth of field and complex compositing, author a custom Blender scene or external compositor as needed; these are not provided by the starter schema.
+- Use the built-in rack focus, fog glow and same-topology cube/sphere morph below. For arbitrary shape morphs, masks and optical flow, author a custom scene or compositor; these are not provided by the starter schema.
 - Verify full output duration, resolution, video/audio streams, complete decode, visual quality and actual narration if supplied. Low-resolution tests are not final commercial quality.
 - Keep 2D editors for footage or lightweight jobs; do not downgrade a requested genuine 3D project without disclosure.
+
+## Advanced controls
+- Optional `focus`: `{"fstop":3.2,"keys":[{"time":0,"distance":9},{"time":1,"distance":10}]}` animates the physical camera focus distance in world units. Keep important text readable.
+- Optional `glow`: `{"threshold":1}` enables compositor fog glow for emissive highlights. Avoid excessive bloom.
+- Object type `morph` creates a subdivided cube with a spherical shape key. Supply `"morph":[{"time":0,"value":0},{"time":1,"value":1}]` alongside transform keys. This is real mesh deformation, not arbitrary logo-to-product morphing.
+- Preview sampled frames and verify continuity; use high samples and denoising only on compatible builds. Full-resolution CPU rendering may be slow.
