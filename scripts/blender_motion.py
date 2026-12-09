@@ -1,7 +1,7 @@
 """Blender 4.x headless, declarative 3D commercial motion scenes.
 Run: blender -b -t 4 --python blender_motion.py -- job.json output_dir [--preview]
 """
-import argparse,json,math,sys
+import argparse,json,math,sys,random
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -68,6 +68,37 @@ def morph(obj,item,fps):
         if v.co.length:v.co=v.co.normalized()*radius
     for k in item['morph']:
         target.value=float(k['value']);target.keyframe_insert(data_path='value',frame=1+round(k['time']*fps))
+def particles(root,item,fps,duration):
+    count=int(item.get('count',24))
+    if not 1<=count<=120:raise ValueError('Particle count 1-120')
+    rng=random.Random(item.get('seed',42))
+    mat=material(item['name']+' particles',item.get('color','#FFFFFF'),emission=1.5)
+    radius=float(item.get('radius',.06));spread=float(item.get('spread',2))
+    for i in range(count):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=radius)
+        o=bpy.context.object;o.parent=root;o.data.materials.append(mat)
+        theta=rng.uniform(0,math.tau);r=rng.uniform(.25,spread);z=rng.uniform(-.2,.7)
+        start=float(item.get('start',0))+rng.uniform(0,float(item.get('stagger',.3)))
+        life=float(item.get('life',1.2));end=start+life
+        for t,loc,scale in [(max(0,start-1/fps),(0,0,z),.001),(start,(0,0,z),.02),(start+life*.35,(math.cos(theta)*r*.6,math.sin(theta)*r*.6,z+.25),rng.uniform(.65,1.3)),(end,(math.cos(theta)*r,math.sin(theta)*r,z+.5),.001)]:
+            o.location=loc;o.scale=(scale,)*3;f=1+round(t*fps)
+            o.keyframe_insert(data_path='location',frame=f);o.keyframe_insert(data_path='scale',frame=f)
+def reveal(root,item,fps):
+    # Animate a geometric crop plane using a local coordinate shader mask;
+    # clip the textured face without changing shell geometry.
+    if not item.get('reveal'):return
+    faces=[o for o in root.children if o.name.endswith(' image')]
+    if not faces:raise ValueError('Reveal requires an image card/device')
+    for o in faces:
+        m=o.data.materials[0];nt=m.node_tree;n=nt.nodes;links=nt.links
+        bs=n.get('Principled BSDF');out=n.get('Material Output')
+        coord=n.new('ShaderNodeTexCoord');sep=n.new('ShaderNodeSeparateXYZ')
+        compare=n.new('ShaderNodeMath');compare.operation='LESS_THAN'
+        links.new(coord.outputs['Generated'],sep.inputs[0]);links.new(sep.outputs['X'],compare.inputs[0])
+        transparent=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader')
+        links.new(compare.outputs[0],mix.inputs[0]);links.new(transparent.outputs[0],mix.inputs[1]);links.new(bs.outputs[0],mix.inputs[2]);links.new(mix.outputs[0],out.inputs['Surface'])
+        for k in item['reveal']:
+            compare.inputs[1].default_value=float(k['value']);compare.inputs[1].keyframe_insert(data_path='default_value',frame=1+round(k['time']*fps))
 def main(job,out,preview):
     j=json.loads(job.read_text());base=job.resolve().parent
     fps=int(j.get('fps',30));duration=float(j['duration'])
@@ -104,6 +135,8 @@ def main(job,out,preview):
         elif kind=='text':
             bpy.ops.object.text_add();o=bpy.context.object;o.name=name+' lettering';o.parent=root;o.data.body=item['text'];o.data.align_x='CENTER';o.data.align_y='CENTER';o.data.size=item.get('font_size',.35);o.data.extrude=.004
             o.data.materials.append(material(name+' ink',color,emission=.5))
+        elif kind=='particles':
+            particles(root,item,fps,duration)
         elif kind=='morph':
             bpy.ops.mesh.primitive_cube_add();o=bpy.context.object;o.name=name+' morph';o.parent=root
             bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.subdivide(number_cuts=8);bpy.ops.object.mode_set(mode='OBJECT')
@@ -115,6 +148,7 @@ def main(job,out,preview):
             for p in o.data.polygons:p.use_smooth=True
         else:raise ValueError('Unsupported object type: '+kind)
         key(root,item['keys'],fps)
+        reveal(root,item,fps)
     out.mkdir(parents=True,exist_ok=True)
     scene.render.filepath=str(out.resolve()/'frame_')
     bpy.ops.wm.save_as_mainfile(filepath=str(out.resolve()/'scene.blend'))
@@ -124,4 +158,5 @@ def main(job,out,preview):
     else:bpy.ops.render.render(animation=True)
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:];p=argparse.ArgumentParser();p.add_argument('job',type=Path);p.add_argument('out',type=Path);p.add_argument('--preview',action='store_true');a=p.parse_args(args);main(a.job,a.out,a.preview)
+
 
