@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 FORMATS={"9:16":(1080,1920),"4:5":(1080,1350),"1:1":(1080,1080),"16:9":(1920,1080)}
-TRANSITIONS={"cut","fade","wipeleft","slideright","smoothleft","zoomin","fadeblack"}
+TRANSITIONS={"cut","fade","wipeleft","slideright","smoothleft","zoomin","fadeblack","circleopen","circleclose","radial","hblur","diagtl","squeezev"}
 GRADES={"neutral":(1,0,1),"warm":(1.07,.015,1.08),"muted":(1.04,0,.75),"vivid":(1.10,0,1.15)}
 
 def run(*args):
