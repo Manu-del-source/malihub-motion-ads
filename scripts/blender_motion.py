@@ -1,0 +1,94 @@
+"""Blender 4.x headless, declarative 3D commercial motion scenes.
+Run: blender -b -t 4 --python blender_motion.py -- job.json output_dir [--preview]
+"""
+import argparse,json,math,sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+def rgba(value):
+    if isinstance(value,str):
+        h=value.lstrip('#')
+        return tuple(int(h[i:i+2],16)/255 for i in (0,2,4))+(1,)
+    return tuple(value)+(1,) if len(value)==3 else tuple(value)
+def material(name,color,metal=0,rough=.35,emission=0,image=None):
+    m=bpy.data.materials.new(name);m.use_nodes=True
+    n=m.node_tree.nodes.get('Principled BSDF')
+    n.inputs['Base Color'].default_value=rgba(color)
+    n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
+    n.inputs['Emission Color'].default_value=rgba(color);n.inputs['Emission Strength'].default_value=emission
+    if image:
+        tex=m.node_tree.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(image),check_existing=True)
+        m.node_tree.links.new(tex.outputs['Color'],n.inputs['Base Color'])
+        if emission:m.node_tree.links.new(tex.outputs['Color'],n.inputs['Emission Color'])
+    return m
+def cube(name,size,mat,bevel=.08,parent=None):
+    bpy.ops.mesh.primitive_cube_add();o=bpy.context.object;o.name=name;o.dimensions=size
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    o.data.materials.append(mat)
+    if bevel:
+        b=o.modifiers.new('Soft edges','BEVEL');b.width=bevel;b.segments=4
+        o.modifiers.new('Weighted normal','WEIGHTED_NORMAL')
+    o.parent=parent
+    return o
+def surface(name,size,mat,parent=None):
+    bpy.ops.mesh.primitive_plane_add(size=2);o=bpy.context.object;o.name=name
+    o.scale=(size[0]/2,size[1]/2,1);o.data.materials.append(mat);o.parent=parent
+    return o
+def key(obj,frames,fps):
+    for k in frames:
+        f=1+round(float(k['time'])*fps)
+        for prop in ('location','rotation_euler','scale'):
+            v=k.get('rotation' if prop=='rotation_euler' else prop)
+            if v is not None:
+                setattr(obj,prop,[math.radians(x) for x in v] if prop=='rotation_euler' else v)
+                obj.keyframe_insert(data_path=prop,frame=f)
+def main(job,out,preview):
+    j=json.loads(job.read_text());base=job.resolve().parent
+    fps=int(j.get('fps',30));duration=float(j['duration'])
+    if not 1<=duration<=60 or not 12<=fps<=60:raise ValueError('Invalid timeline')
+    bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+    scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=8 if preview else int(j.get('samples',32));scene.cycles.use_denoising=bool(j.get('denoise',False))
+    scene.render.resolution_x=int(j.get('width',720));scene.render.resolution_y=int(j.get('height',1280))
+    scene.render.resolution_percentage=35 if preview else 100
+    scene.render.fps=fps;scene.frame_start=1;scene.frame_end=round(duration*fps)
+    scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
+    if hasattr(scene.render,'use_motion_blur'):scene.render.use_motion_blur=not preview
+    scene.world.color=(.18,.18,.18);scene.view_settings.view_transform='AgX'
+    floor=material('Backdrop',j.get('background','#183B36'),rough=.55)
+    surface('Stage',(200,200),floor).location.z=-.7
+    for light in j.get('lights',[{'location':[0,-4,7],'energy':900,'size':5},{'location':[-4,1,5],'energy':700,'size':4},{'location':[4,3,6],'energy':1100,'size':3}]):
+        bpy.ops.object.light_add(type='AREA',location=light['location']);o=bpy.context.object
+        o.data.energy=light['energy'];o.data.shape='DISK';o.data.size=light['size']
+        o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
+    bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam
+    cam.data.lens=float(j.get('lens',43))
+    for k in j['camera']:
+        cam.location=k['location'];cam.rotation_euler=(Vector(k.get('target',[0,0,0]))-cam.location).to_track_quat('-Z','Y').to_euler()
+        f=1+round(k['time']*fps);cam.keyframe_insert(data_path='location',frame=f);cam.keyframe_insert(data_path='rotation_euler',frame=f)
+    for item in j['objects']:
+        name=item['name'];kind=item['type'];color=item.get('color','#FFFFFF')
+        root=bpy.data.objects.new(name,None);scene.collection.objects.link(root)
+        if kind in ('device','card'):
+            w,h=item.get('size',[2.5,4.8]);depth=item.get('depth',.13)
+            body=cube(name+' body',(w,h,depth),material(name+' shell',color,.45,.24),min(.09,depth*.45),root)
+            if item.get('image'):
+                img=(base/item['image']).resolve()
+                screen=surface(name+' image',(w*.92,h*.92),material(name+' screen','#FFFFFF',rough=.4,emission=.7,image=img),root);screen.location.z=depth/2+.004
+        elif kind=='text':
+            bpy.ops.object.text_add();o=bpy.context.object;o.name=name+' lettering';o.parent=root;o.data.body=item['text'];o.data.align_x='CENTER';o.data.align_y='CENTER';o.data.size=item.get('font_size',.35);o.data.extrude=.004
+            o.data.materials.append(material(name+' ink',color,emission=.5))
+        elif kind=='orb':
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=item.get('radius',.25));o=bpy.context.object;o.name=name+' sphere';o.parent=root;o.data.materials.append(material(name+' glow',color,.2,.15,2))
+            for p in o.data.polygons:p.use_smooth=True
+        else:raise ValueError('Unsupported object type: '+kind)
+        key(root,item['keys'],fps)
+    out.mkdir(parents=True,exist_ok=True)
+    scene.render.filepath=str(out.resolve()/'frame_')
+    bpy.ops.wm.save_as_mainfile(filepath=str(out.resolve()/'scene.blend'))
+    if preview:
+        for f in sorted(set([1,scene.frame_end//2,scene.frame_end])):
+            scene.frame_set(f);scene.render.filepath=str(out.resolve()/f'preview_{f:04d}.png');bpy.ops.render.render(write_still=True)
+    else:bpy.ops.render.render(animation=True)
+if __name__=='__main__':
+    args=sys.argv[sys.argv.index('--')+1:];p=argparse.ArgumentParser();p.add_argument('job',type=Path);p.add_argument('out',type=Path);p.add_argument('--preview',action='store_true');a=p.parse_args(args);main(a.job,a.out,a.preview)
