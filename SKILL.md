@@ -1,6 +1,6 @@
 ---
 name: malihub-motion-ads
-description: Create and edit original MaliHub Kenya product ads, cinematic reels, typography-led promotional films, seasonal campaigns and listing walkthroughs. Choose among full-screen studio, editorial, seasonal and fixed-stage styles; use real product assets, factual copy, motion graphics, video editing, audio and multi-format exports. Never posts.
+description: Create and edit original MaliHub Kenya product ads, cinematic reels, typography-led promotional films, seasonal campaigns and listing walkthroughs. Choose among full-screen studio, editorial, seasonal and fixed-stage styles; use real product assets, factual copy, motion graphics, kinetic typography, voice-first narration, music, sound design, reference-driven video editing and multi-format exports. Never posts.
 ---
 
 # MaliHub Motion Ads
@@ -9,7 +9,7 @@ Turn live MaliHub Kenya listings into original advertising films, captions and c
 
 ## Choose a style before rendering
 
-Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. Default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
+Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. Default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
 
 For studio/editorial/seasonal, prepare the listing JSON below, add `style`, `format` (default 9:16), and `features` (verified facts only), then run `python scripts/studio_film.py job.json --out-dir output/final`. Use `--preview` for half-resolution review. This renderer generates a 20-second video, cover, contact sheet and four caption drafts. Inspect the result before delivery. Do not claim advanced tools are installed without checking.
 
@@ -28,11 +28,11 @@ For brand films rather than individual listings, read [campaign and audio studio
 
 Use `scripts/audio_studio.py` for original cinematic, afro-groove, house, lofi, corporate, ambient, festive, sfx-only and silent audio profiles. Choose a different profile for different briefs. Six timed effects are supported: whoosh, hit, click, pop, rise and chime. Optional authorized voice recordings and licensed music can be mixed with ducking. Procedural music generates its own known beat grid; external tracks require actual beat analysis or manually verified markers. The campaign renderer automatically generates synced audio.
 
-Narration is optional for story campaigns and real footage only; the fixed-stage style below remains narration-free. Do not copy audio from the reference reels. Review all outputs before delivery.
+Narration is optional for all full-screen campaigns and real footage; the fixed-stage style below remains narration-free. Do not copy audio from the reference reels. Review all outputs before delivery.
 
 ## Voice-over and narrated videos
 
-After rendering any video, use `scripts/voiceover.py` to add timed spoken narration and automatic music ducking. Supply a JSON job with video path and segments, each with start time (seconds), original factual text, and optionally a recorded voice file. Use backend flite with voice slt, rms, awb, kal or kal16 for offline synthetic drafts (requires FFmpeg built with libflite). For higher-quality neural voices use backend piper with a locally installed, licensed model; verify installation first. The tool rejects overlapping or overflowing lines rather than cutting off speech. Default retains and ducks the original video audio; set retain_original_audio=false to generate a new audio preset. Output video.mp4, voice.wav, mix.wav, captions.srt (also embedded as optional subtitles) and mix.json. Review pronunciation, timings, voice rights and loudness. Do not claim an offline synthetic draft sounds natural; use an authorized recorded or neural voice for premium campaigns.
+For narrated campaigns, **start with the actual spoken recording, not a completed video**. Verify the script against the recording; a narrator demo is not usable narration. Inspect pauses with `python scripts/voice_first.py --inspect narration.mp3`. Use verified phrase marks to design scene clips and conform them with `python scripts/voice_first.py job.json --out-dir output/narrated`. Match visual meaning to speech, reveal the logo on the brand phrase, preserve the natural voice, and use a separate licensed music bed. See the [reference-driven guide](references/reference-driven-editing.md) for the job schema.\n\nFor a pre-rendered video with fixed timing, or an offline draft only, use `scripts/voiceover.py` to add timed spoken narration and automatic music ducking. Supply a JSON job with video path and segments, each with start time (seconds), original factual text, and optionally a recorded voice file. Use backend flite with voice slt, rms, awb, kal or kal16 for offline synthetic drafts (requires FFmpeg built with libflite). For higher-quality neural voices use backend piper with a locally installed, licensed model; verify installation first. The tool rejects overlapping or overflowing lines rather than cutting off speech. Default retains and ducks the original video audio; set retain_original_audio=false to generate a new audio preset. Output video.mp4, voice.wav, mix.wav, captions.srt (also embedded as optional subtitles) and mix.json. Review pronunciation, timings, voice rights and loudness. Do not claim an offline synthetic draft sounds natural; use an authorized recorded or neural voice for premium campaigns.
 
 Example:
 ```json
@@ -149,14 +149,14 @@ Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `-
 - Price always KES with thousands separators: KES 1,299. Never dollars, never 24.5k.
 - Product facts come from the listing only. Condition, stock, seller, location, all copied.
 - No fake urgency, no invented discounts, no invented guarantees.
-- No narration and no person on camera. The type carries it.
+- For the fixed-stage style only: no narration and no person on camera. The type carries it. Other styles may use verified narration.
 - No em dash and no en dash anywhere: code, copy, captions, files.
 - Music fades to silence over the last 1.5 seconds. The film ends in silence, not on a trailing chord.
 - Nothing here posts. Ever, unless a human says so for that one post.
 
 ## Scripts
 
-- `scripts/studio_film.py` full-screen studio, editorial and seasonal renderer.
+- `scripts/voice_first.py` verified narration-first scene conform, pause analysis, mastering, ducking and SRT.\n- `scripts/studio_film.py` full-screen studio, editorial and seasonal renderer.
 - `scripts/monitor_film.py` original fixed-stage renderer.
 - `scripts/motion_ad3.py` earlier 9:16 drawn-scene renderer. Its easing helpers are imported by
   `monitor_film.py`, so keep it next to it.
