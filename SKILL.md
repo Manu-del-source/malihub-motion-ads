@@ -1,17 +1,19 @@
 ---
 name: malihub-motion-ads
-description: Create and edit original MaliHub Kenya product ads, cinematic reels, typography-led promotional films, seasonal campaigns and listing walkthroughs. Choose among full-screen studio, editorial, seasonal and fixed-stage styles; use real product assets, factual copy, motion graphics, kinetic typography, voice-first narration, music, sound design, reference-driven video editing and multi-format exports. Never posts.
+description: Create and edit original commercial videos, product ads, cinematic reels, social promos, software demos, brand stories, typography-led films, seasonal campaigns and listing walkthroughs for any business or client, including MaliHub Kenya. Choose among full-screen studio, editorial, seasonal and fixed-stage styles; use real product assets, factual copy, motion graphics, kinetic typography, voice-first narration, music, sound design, reference-driven video editing and multi-format exports. Never posts.
 ---
 
-# MaliHub Motion Ads
+# Commercial Motion & Video Editing
 
-Turn live MaliHub Kenya listings into original advertising films, captions and covers.
+Create original advertising films, reels, brand stories and video edits for any client. MaliHub is the original optional brand profile, not a restriction. Keep the existing skill identifier for compatibility.
+
+Start with [cross-brand editing research](references/cross-brand-editing.md) for a cumulative source ledger, brand profile schema and style recipes. For non-MaliHub projects supply the brand object to campaign_film.py or use the brand-neutral timeline_editor.py and voice_first.py; never inherit MaliHub URLs, colors, currency or claims. The studio and fixed-stage listing renderers below are MaliHub-specific legacy routes.
 
 ## Choose a style before rendering
 
-Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. Default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
+Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. For MaliHub listings, default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
 
-For studio/editorial/seasonal, prepare the listing JSON below, add `style`, `format` (default 9:16), and `features` (verified facts only), then run `python scripts/studio_film.py job.json --out-dir output/final`. Use `--preview` for half-resolution review. This renderer generates a 20-second video, cover, contact sheet and four caption drafts. Inspect the result before delivery. Do not claim advanced tools are installed without checking.
+For MaliHub studio/editorial/seasonal, prepare the listing JSON below, add `style`, `format` (default 9:16), and `features` (verified facts only), then run `python scripts/studio_film.py job.json --out-dir output/final`. Use `--preview` for half-resolution review. This renderer generates a 20-second video, cover, contact sheet and four caption drafts. Inspect the result before delivery. Do not claim advanced tools are installed without checking.
 
 The following sections describe the original fixed-stage renderer, which remains available as an alternative.
 
@@ -19,12 +21,11 @@ The reference format is a "film structure" spec ad: a designed stage that never 
 that reads as a live scrubber, and a window in the middle where the whole story plays out in motion
 graphics. It looks like a designed film rather than a reel, and that is the point.
 
-Never posts. Files only. Posting to the MaliHub Kenya Facebook page needs an explicit yes for each
-post, given outside this skill.
+Never posts. Files only. Publishing to any brand's social account needs an explicit yes for each post, given outside this skill.
 
 ## Brand campaigns and audio variation
 
-For brand films rather than individual listings, read [campaign and audio studio](references/campaign-audio.md). Use `scripts/campaign_film.py` with catalog, story or rhythm, and two to eight real product photographs. Use story for narrative launches, catalog for animated multi-product cards, and rhythm for beat-driven product swaps. Provide the real logo as PNG where possible.
+For brand films rather than individual listings, read [campaign and audio studio](references/campaign-audio.md). Use `scripts/campaign_film.py` with catalog, story or rhythm, and two to eight real product photographs. Use story for narrative launches, catalog for animated multi-product cards, and rhythm for beat-driven product swaps. Provide the real logo as PNG where possible. For every non-MaliHub client supply the custom brand object (name, header, URL, CTA, palette, card label), and custom headlines as needed.
 
 Use `scripts/audio_studio.py` for original cinematic, afro-groove, house, lofi, corporate, ambient, festive, sfx-only and silent audio profiles. Choose a different profile for different briefs. Six timed effects are supported: whoosh, hit, click, pop, rise and chime. Optional authorized voice recordings and licensed music can be mixed with ducking. Procedural music generates its own known beat grid; external tracks require actual beat analysis or manually verified markers. The campaign renderer automatically generates synced audio.
 
@@ -32,7 +33,9 @@ Narration is optional for all full-screen campaigns and real footage; the fixed-
 
 ## Voice-over and narrated videos
 
-For narrated campaigns, **start with the actual spoken recording, not a completed video**. Verify the script against the recording; a narrator demo is not usable narration. Inspect pauses with `python scripts/voice_first.py --inspect narration.mp3`. Use verified phrase marks to design scene clips and conform them with `python scripts/voice_first.py job.json --out-dir output/narrated`. Match visual meaning to speech, reveal the logo on the brand phrase, preserve the natural voice, and use a separate licensed music bed. See the [reference-driven guide](references/reference-driven-editing.md) for the job schema.\n\nFor a pre-rendered video with fixed timing, or an offline draft only, use `scripts/voiceover.py` to add timed spoken narration and automatic music ducking. Supply a JSON job with video path and segments, each with start time (seconds), original factual text, and optionally a recorded voice file. Use backend flite with voice slt, rms, awb, kal or kal16 for offline synthetic drafts (requires FFmpeg built with libflite). For higher-quality neural voices use backend piper with a locally installed, licensed model; verify installation first. The tool rejects overlapping or overflowing lines rather than cutting off speech. Default retains and ducks the original video audio; set retain_original_audio=false to generate a new audio preset. Output video.mp4, voice.wav, mix.wav, captions.srt (also embedded as optional subtitles) and mix.json. Review pronunciation, timings, voice rights and loudness. Do not claim an offline synthetic draft sounds natural; use an authorized recorded or neural voice for premium campaigns.
+For narrated campaigns, **start with the actual spoken recording, not a completed video**. Verify the script against the recording; a narrator demo is not usable narration. Inspect pauses with `python scripts/voice_first.py --inspect narration.mp3`. Use verified phrase marks to design scene clips and conform them with `python scripts/voice_first.py job.json --out-dir output/narrated`. Match visual meaning to speech, reveal the logo on the brand phrase, preserve the natural voice, and use a separate licensed music bed. See the [reference-driven guide](references/reference-driven-editing.md) for the job schema.
+
+For a pre-rendered video with fixed timing, or an offline draft only, use `scripts/voiceover.py` to add timed spoken narration and automatic music ducking. Supply a JSON job with video path and segments, each with start time (seconds), original factual text, and optionally a recorded voice file. Use backend flite with voice slt, rms, awb, kal or kal16 for offline synthetic drafts (requires FFmpeg built with libflite). For higher-quality neural voices use backend piper with a locally installed, licensed model; verify installation first. The tool rejects overlapping or overflowing lines rather than cutting off speech. Default retains and ducks the original video audio; set retain_original_audio=false to generate a new audio preset. Output video.mp4, voice.wav, mix.wav, captions.srt (also embedded as optional subtitles) and mix.json. Review pronunciation, timings, voice rights and loudness. Do not claim an offline synthetic draft sounds natural; use an authorized recorded or neural voice for premium campaigns.
 
 Example:
 ```json
@@ -144,7 +147,7 @@ DIR is `output/malihub-film-YYYY-MM-DD/<slug>/`.
 Renderer flags: `--out-dir` (required), `--gain` (music level, default 0.28), `--name` (default
 `video.mp4`), `--fade` (music fade out, default 1.5).
 
-## Content rules
+## MaliHub listing-specific content rules
 
 - Price always KES with thousands separators: KES 1,299. Never dollars, never 24.5k.
 - Product facts come from the listing only. Condition, stock, seller, location, all copied.
