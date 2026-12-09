@@ -23,6 +23,10 @@ graphics. It looks like a designed film rather than a reel, and that is the poin
 
 Never posts. Files only. Publishing to any brand's social account needs an explicit yes for each post, given outside this skill.
 
+## React motion graphics (Remotion)
+
+For polished browser-style product cards, CSS perspective, spring easing and masks, use the optional Remotion engine in `engines/remotion/`. Read [Remotion workflow](references/remotion.md). Use it for custom motion design, not as a guarantee of high-end quality. Install matching dependencies and verify a working Chromium runtime; if browser launch or local server setup fails, disclose the blocker and use another renderer only with clear labeling.
+
 ## Premium 3D commercial pipeline
 
 For custom camera choreography or high-end motion, read [3D motion direction](references/motion3d.md). Use `python scripts/render_motion3d.py job.json --out-dir output/3d --preview` to inspect three real Blender frames, then omit `--preview` for a full render. Design the scene and camera keyframes for each brief; do not reuse a fixed ad sequence. This route supports true 3D geometry, textured screens/cards, lights, materials and independent object transforms, with an editable Blender scene and audio mastering. Product photos on cards remain flat textures, not reconstructed 3D models. Optional animated depth of field, compositor fog glow and cube-to-sphere shape-key morphs are supported. Particle bursts and animated horizontal texture masks are also supported. For arbitrary morphs or masks, build a custom scene; do not claim effects not implemented.
