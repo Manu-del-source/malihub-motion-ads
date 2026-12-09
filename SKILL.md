@@ -23,6 +23,10 @@ graphics. It looks like a designed film rather than a reel, and that is the poin
 
 Never posts. Files only. Publishing to any brand's social account needs an explicit yes for each post, given outside this skill.
 
+## Premium 3D commercial pipeline
+
+For custom camera choreography or high-end motion, read [3D motion direction](references/motion3d.md). Use `python scripts/render_motion3d.py job.json --out-dir output/3d --preview` to inspect three real Blender frames, then omit `--preview` for a full render. Design the scene and camera keyframes for each brief; do not reuse a fixed ad sequence. This route supports true 3D geometry, textured screens/cards, lights, materials and independent object transforms, with an editable Blender scene and audio mastering. Product photos on cards remain flat textures, not reconstructed 3D models. Do not claim depth of field, morphing or compositing effects that were not actually implemented.
+
 ## SaaS motion graphics
 
 For cinematic software launches and notification-led explainers, use `python scripts/saas_motion.py job.json --out-dir output/saas`. This original 9:16 renderer supports 10–30 seconds, a layered phone mockup, staggered notification cards, bright kinetic pivot, dark orbital glow, feature cards and brand reveal. Use a real screen image via `screen` when available; otherwise the device is a stylized concept, not a verified product demo. Supply original factual copy and verified feature labels; no reference assets or soundtrack are reused. Optional `music` is a licensed track; otherwise select `music_preset` from audio_studio. Timing cues are tied to scene boundaries, not claimed as detected external music beats.
