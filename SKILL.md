@@ -9,6 +9,10 @@ Create original advertising films, reels, brand stories and video edits for any 
 
 Start with [cross-brand editing research](references/cross-brand-editing.md) for a cumulative source ledger, brand profile schema and style recipes. For non-MaliHub projects supply the brand object to campaign_film.py or use the brand-neutral timeline_editor.py and voice_first.py; never inherit MaliHub URLs, colors, currency or claims. The studio and fixed-stage listing renderers below are MaliHub-specific legacy routes.
 
+## Integrated commercial production
+
+Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
+
 ## Choose a style before rendering
 
 Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. For MaliHub listings, default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
