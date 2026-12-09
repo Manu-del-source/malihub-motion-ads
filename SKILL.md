@@ -23,6 +23,16 @@ graphics. It looks like a designed film rather than a reel, and that is the poin
 
 Never posts. Files only. Publishing to any brand's social account needs an explicit yes for each post, given outside this skill.
 
+## SaaS motion graphics
+
+For cinematic software launches and notification-led explainers, use `python scripts/saas_motion.py job.json --out-dir output/saas`. This original 9:16 renderer supports 10–30 seconds, a layered phone mockup, staggered notification cards, bright kinetic pivot, dark orbital glow, feature cards and brand reveal. Use a real screen image via `screen` when available; otherwise the device is a stylized concept, not a verified product demo. Supply original factual copy and verified feature labels; no reference assets or soundtrack are reused. Optional `music` is a licensed track; otherwise select `music_preset` from audio_studio. Timing cues are tied to scene boundaries, not claimed as detected external music beats.
+
+Example job:
+```json
+{"brand":{"name":"Example","accent":"#63E7BB"},"copy":{"hook":"Every order matters.","problem":"Too much to track?","pivot":"Make it simple.","benefit":"Stay organized.","cta":"Meet Example"},"notifications":["New order","Payment received"],"features":["Order overview","Activity"],"duration":15,"music_preset":"cinematic"}
+```
+Review the rendered MP4 and cover; for narration, use verified voice-first conform rather than fitting an unrelated voice to the animation. Effects are 2D compositing, not true 3D.
+
 ## Brand campaigns and audio variation
 
 For brand films rather than individual listings, read [campaign and audio studio](references/campaign-audio.md). Use `scripts/campaign_film.py` with catalog, story or rhythm, and two to eight real product photographs. Use story for narrative launches, catalog for animated multi-product cards, and rhythm for beat-driven product swaps. Provide the real logo as PNG where possible. For every non-MaliHub client supply the custom brand object (name, header, URL, CTA, palette, card label), and custom headlines as needed.
