@@ -21,3 +21,8 @@ Objects: card/device (beveled shell, optional image texture; choose dimensions m
 - Optional `glow`: `{"threshold":1}` enables compositor fog glow for emissive highlights. Avoid excessive bloom.
 - Object type `morph` creates a subdivided cube with a spherical shape key. Supply `"morph":[{"time":0,"value":0},{"time":1,"value":1}]` alongside transform keys. This is real mesh deformation, not arbitrary logo-to-product morphing.
 - Preview sampled frames and verify continuity; use high samples and denoising only on compatible builds. Full-resolution CPU rendering may be slow.
+
+## Particle bursts and texture reveals
+- Object type `particles`: supply transform keys plus count (1–120), radius, color, spread, start, stagger, life and optional seed. The burst uses deterministic individual 3D objects with animated trajectories and scale, not a physical fluid simulation.
+- On a textured card/device, set `"reveal":[{"time":0,"value":0},{"time":0.8,"value":1}]` to animate a local horizontal shader mask. This reveals the image, not the shell.
+- Join exported shots with timeline_editor.py: circleopen, circleclose, radial, hblur, diagtl and squeezev are available in addition to previous transitions. Rebuild a continuous master audio bed across shot joins instead of retaining muted source audio. Choose a cut or motivated transition rather than using every effect.
