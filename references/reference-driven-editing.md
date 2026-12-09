@@ -12,9 +12,14 @@ Study the following as techniques, not assets. Never reproduce the actual soundt
 
 - https://www.instagram.com/reel/DYSC48Xo9Dy/ — observed @noahmgfx SaaS reel: centered phone mockup, floating notification layers, soft bright background and blur, emphatic kinetic pivot text, dark glowing orbital feature visual, translucent feature card. Audio title visible but audio not audited; use independent original or licensed music.
 
+- https://www.instagram.com/reel/DW94SNQjWE8/ — observed @ptr.aep Shopify concept: app-launch panel, cursor cue, stacked notifications in depth, directional blur and camera kick. Adapt the cascade and rhythmic settling using original messages, no fake order figures.
+- https://www.instagram.com/reel/Degx3GahawX/ — observed @divan_raj shopping concept: typed search, keyboard and suggestions, product grid, selected product enlarging into detail, scroll and sticky purchase action. Adapt with real client photos and accurate product facts; do not copy the reference UI or audio. Audio was not audited for either reel.
+
 ## Pick a motion language
 | Edit | Composition | Timing | Existing route |
 |---|---|---|---|
+| Shopping interaction | search typing, product tile expansion, product details, scroll, CTA feedback | action-matched motion and clicks | interaction_film.py shopping |
+| Notification cascade | layered cards, progressively scaled stack, brief camera kick | staggered pops and impact | interaction_film.py notifications |
 | SaaS UI motion | device mockups, floating notification cards, radial glow, bright/dark contrast | stagger, pivot impact, feature reveal, brand hold | saas_motion.py |
 | Premium product | floating cards, depth, neutral background, restrained logo | eased stagger and product holds | studio_film.py |
 | Brand story | black/cream type, collage, minimal imagery | voice phrases and deliberate pauses | campaign_film.py story + voice_first.py |
