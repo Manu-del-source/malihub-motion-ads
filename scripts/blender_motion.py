@@ -43,6 +43,31 @@ def key(obj,frames,fps):
             if v is not None:
                 setattr(obj,prop,[math.radians(x) for x in v] if prop=='rotation_euler' else v)
                 obj.keyframe_insert(data_path=prop,frame=f)
+def advanced(scene, cam, j, fps):
+    dof=j.get('focus')
+    if dof:
+        cam.data.dof.use_dof=True
+        cam.data.dof.aperture_fstop=float(dof.get('fstop',2.8))
+        for k in dof['keys']:
+            cam.data.dof.focus_distance=float(k['distance'])
+            cam.data.dof.keyframe_insert(data_path='focus_distance',frame=1+round(k['time']*fps))
+    if j.get('glow'):
+        scene.use_nodes=True
+        tree=scene.node_tree;tree.nodes.clear()
+        src=tree.nodes.new('CompositorNodeRLayers')
+        glare=tree.nodes.new('CompositorNodeGlare');glare.glare_type='FOG_GLOW';glare.quality='HIGH'
+        glare.threshold=float(j['glow'].get('threshold',1))
+        out=tree.nodes.new('CompositorNodeComposite')
+        tree.links.new(src.outputs['Image'],glare.inputs['Image']);tree.links.new(glare.outputs['Image'],out.inputs['Image'])
+def morph(obj,item,fps):
+    # Same topology deformation: rounded box to a spherical volume.
+    if not item.get('morph'):return
+    obj.shape_key_add(name='Basis');target=obj.shape_key_add(name='Rounded volume')
+    radius=max(v.co.length for v in obj.data.vertices)*.72
+    for v in target.data:
+        if v.co.length:v.co=v.co.normalized()*radius
+    for k in item['morph']:
+        target.value=float(k['value']);target.keyframe_insert(data_path='value',frame=1+round(k['time']*fps))
 def main(job,out,preview):
     j=json.loads(job.read_text());base=job.resolve().parent
     fps=int(j.get('fps',30));duration=float(j['duration'])
@@ -66,6 +91,7 @@ def main(job,out,preview):
     for k in j['camera']:
         cam.location=k['location'];cam.rotation_euler=(Vector(k.get('target',[0,0,0]))-cam.location).to_track_quat('-Z','Y').to_euler()
         f=1+round(k['time']*fps);cam.keyframe_insert(data_path='location',frame=f);cam.keyframe_insert(data_path='rotation_euler',frame=f)
+    advanced(scene,cam,j,fps)
     for item in j['objects']:
         name=item['name'];kind=item['type'];color=item.get('color','#FFFFFF')
         root=bpy.data.objects.new(name,None);scene.collection.objects.link(root)
@@ -78,6 +104,12 @@ def main(job,out,preview):
         elif kind=='text':
             bpy.ops.object.text_add();o=bpy.context.object;o.name=name+' lettering';o.parent=root;o.data.body=item['text'];o.data.align_x='CENTER';o.data.align_y='CENTER';o.data.size=item.get('font_size',.35);o.data.extrude=.004
             o.data.materials.append(material(name+' ink',color,emission=.5))
+        elif kind=='morph':
+            bpy.ops.mesh.primitive_cube_add();o=bpy.context.object;o.name=name+' morph';o.parent=root
+            bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.subdivide(number_cuts=8);bpy.ops.object.mode_set(mode='OBJECT')
+            o.data.materials.append(material(name+' surface',color,.25,.25))
+            for p in o.data.polygons:p.use_smooth=True
+            morph(o,item,fps)
         elif kind=='orb':
             bpy.ops.mesh.primitive_uv_sphere_add(radius=item.get('radius',.25));o=bpy.context.object;o.name=name+' sphere';o.parent=root;o.data.materials.append(material(name+' glow',color,.2,.15,2))
             for p in o.data.polygons:p.use_smooth=True
@@ -92,3 +124,4 @@ def main(job,out,preview):
     else:bpy.ops.render.render(animation=True)
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:];p=argparse.ArgumentParser();p.add_argument('job',type=Path);p.add_argument('out',type=Path);p.add_argument('--preview',action='store_true');a=p.parse_args(args);main(a.job,a.out,a.preview)
+
