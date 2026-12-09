@@ -33,6 +33,20 @@ Example job:
 ```
 Review the rendered MP4 and cover; for narration, use verified voice-first conform rather than fitting an unrelated voice to the animation. Effects are 2D compositing, not true 3D.
 
+## Interactive product and notification edits
+
+Use `python scripts/interaction_film.py job.json --out-dir output/interaction` for two original modes: shopping (typed search, keyboard, product tiles, selected photo expansion, detail scroll and button feedback) and notifications (staggered layered cards with damped camera kicks). Both export 9:16 H264/AAC with timed original music and SFX. Use real supplied product photos and verified claims, or identify the UI as an illustrative concept. No fabricated transaction totals, testimonials or reviews. The transitions are 2D approximations, not genuine 3D or real app recordings.
+
+Shopping job example:
+```json
+{"mode":"shopping","brand":{"name":"Example Store","accent":"#226E55"},"query":"Boots","products":[{"name":"Ankle boot","image":"boot.png","details":["Lace-up design"]}],"cta":"Explore the collection","duration":15}
+```
+Notification job example:
+```json
+{"mode":"notifications","brand":{"name":"Example Store"},"headline":"Keep up with orders","notifications":[{"title":"New order","detail":"Review your order"},{"title":"Stock update","detail":"Review inventory"}],"cta":"Stay organized","duration":15}
+```
+Optional `music_preset` or licensed `music`; use the latter only with permission. Review framing and button timing; if requiring exact real UI, use verified app screen recordings instead.
+
 ## Brand campaigns and audio variation
 
 For brand films rather than individual listings, read [campaign and audio studio](references/campaign-audio.md). Use `scripts/campaign_film.py` with catalog, story or rhythm, and two to eight real product photographs. Use story for narrative launches, catalog for animated multi-product cards, and rhythm for beat-driven product swaps. Provide the real logo as PNG where possible. For every non-MaliHub client supply the custom brand object (name, header, URL, CTA, palette, card label), and custom headlines as needed.
