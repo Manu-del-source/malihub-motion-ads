@@ -10,9 +10,12 @@ Study the following as techniques, not assets. Never reproduce the actual soundt
 - https://www.instagram.com/reel/DemCzYSSDkM/ — user reference; specific details unverified.
 - https://www.instagram.com/reel/DeOxEFsItr5/ — user requested better narrator; specific reference audio not verified. Use an authorized natural voice in a similar broad commercial style, never rip the audio.
 
+- https://www.instagram.com/reel/DYSC48Xo9Dy/ — observed @noahmgfx SaaS reel: centered phone mockup, floating notification layers, soft bright background and blur, emphatic kinetic pivot text, dark glowing orbital feature visual, translucent feature card. Audio title visible but audio not audited; use independent original or licensed music.
+
 ## Pick a motion language
 | Edit | Composition | Timing | Existing route |
 |---|---|---|---|
+| SaaS UI motion | device mockups, floating notification cards, radial glow, bright/dark contrast | stagger, pivot impact, feature reveal, brand hold | saas_motion.py |
 | Premium product | floating cards, depth, neutral background, restrained logo | eased stagger and product holds | studio_film.py |
 | Brand story | black/cream type, collage, minimal imagery | voice phrases and deliberate pauses | campaign_film.py story + voice_first.py |
 | Kinetic typography | short words, bold contrast, masks, directional reveals | accents and stressed syllables | editorial or custom animation |
