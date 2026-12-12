@@ -11,7 +11,7 @@ Start with [cross-brand editing research](references/cross-brand-editing.md) for
 
 ## Integrated commercial production
 
-Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
+Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. For footage edits, use `timeline_editor.py` with continuous `speed_ramp` curves and optional 2–3-frame temporal motion trails; use the exported clip frame marks to synchronize sound effects. See [timeline editing](references/timeline.md). Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
 
 ## Choose a style before rendering
 
