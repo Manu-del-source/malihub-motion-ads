@@ -36,7 +36,17 @@ def plan(job):
         start=number(c.get("in",0),0,length,"in")
         end=number(c.get("out",length),start,length,"out")
         speed=number(c.get("speed",1),.25,4,"speed")
-        frames=round((end-start)/speed*30)
+        ramp=c.get("speed_ramp")
+        if ramp is not None:
+            if "speed" in c or not isinstance(ramp,list) or len(ramp)!=2:
+                raise ValueError("speed_ramp requires two speeds and cannot be combined with speed")
+            ramp=[number(v,.25,4,"ramp speed") for v in ramp]
+        source_duration=end-start
+        seconds=source_duration*(1/ramp[0]+1/ramp[1])/2 if ramp else source_duration/speed
+        frames=round(seconds*30)
+        blur=c.get("motion_blur",0)
+        if type(blur) is not int or blur not in (0,2,3):
+            raise ValueError("motion_blur must be 0, 2 or 3 frames")
         if frames<9: raise ValueError("Each segment must last at least 0.3 seconds")
         transition=c.get("transition","cut") if i else "cut"
         if transition not in TRANSITIONS: raise ValueError("Unknown transition")
@@ -46,8 +56,9 @@ def plan(job):
         if grade not in GRADES: raise ValueError("Unknown grade")
         fit=c.get("fit","contain")
         if fit not in ("contain","cover"): raise ValueError("Unknown fit")
+        timeline_start=total-overlap
         total+=frames-overlap
-        result.append(dict(path=str(source),start=start,end=end,speed=speed,frames=frames,transition=transition,overlap=overlap,grade=grade,fit=fit))
+        result.append(dict(path=str(source),start=start,end=end,speed=speed,frames=frames,transition=transition,overlap=overlap,grade=grade,fit=fit,speed_ramp=ramp,motion_blur=blur,timeline_start_frame=timeline_start,timeline_end_frame=total))
     if total>180*30: raise ValueError("Timeline exceeds 180 seconds")
     return result,total
 
@@ -79,8 +90,17 @@ def main():
                 resize=f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
             else:
                 resize=f"scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2"
-            vf=f"setpts=(PTS-STARTPTS)/{c['speed']},fps=30,{resize},setsar=1,eq=contrast={contrast}:brightness={brightness}:saturation={sat},format=yuv420p,tpad=stop_mode=clone:stop_duration=1"
-            run("-ss",c["start"],"-t",c["end"]-c["start"],"-i",c["path"],"-an","-vf",vf,"-frames:v",c["frames"],"-c:v","libx264","-preset","fast",out)
+            # Integrate a linearly changing inverse speed over source time.
+            if c["speed_ramp"]:
+                start_speed,end_speed=c["speed_ramp"]
+                length=c["end"]-c["start"]
+                delta=(1/end_speed-1/start_speed)/(2*length)
+                pts=f"(PTS-STARTPTS)/{start_speed}+({delta})*((PTS-STARTPTS)*TB)*((PTS-STARTPTS)*TB)/TB"
+            else:
+                pts=f"(PTS-STARTPTS)/{c['speed']}"
+            blur=f",tmix=frames={c['motion_blur']}" if c["motion_blur"] else ""
+            vf=f"setpts={pts},fps=30,{resize},setsar=1,eq=contrast={contrast}:brightness={brightness}:saturation={sat}{blur},format=yuv420p,tpad=stop_mode=clone:stop_duration=1"
+            run("-ss",c["start"],"-i",c["path"],"-an","-vf",f"trim=duration={c['end']-c['start']},"+vf,"-frames:v",c["frames"],"-c:v","libx264","-preset","fast",out)
             rendered.append(out)
         current=rendered[0]
         elapsed=clips[0]["frames"]
@@ -102,6 +122,8 @@ def main():
         run("-ss",duration*.4,"-i",out,"-frames:v",1,a.out_dir/"cover.jpg")
         run("-i",out,"-vf",f"fps=12/{duration},scale=270:-2,tile=4x3","-frames:v",1,a.out_dir/"contact_sheet.jpg")
     report["actual_duration"]=probe(out)
+    if abs(report["actual_duration"]-total/30)>1/30+0.001:
+        raise ValueError("Export duration differs from planned timeline by more than one frame")
     (a.out_dir/"edit_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
 
 if __name__=="__main__":
