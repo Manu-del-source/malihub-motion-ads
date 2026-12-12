@@ -39,6 +39,10 @@ For kinetic typography, animated vector shapes, custom easing and sequential fea
 
 For custom camera choreography or high-end motion, read [3D motion direction](references/motion3d.md). Use `python scripts/render_motion3d.py job.json --out-dir output/3d --preview` to inspect three real Blender frames, then omit `--preview` for a full render. Design the scene and camera keyframes for each brief; do not reuse a fixed ad sequence. This route supports true 3D geometry, textured screens/cards, lights, materials and independent object transforms, with an editable Blender scene and audio mastering. Product photos on cards remain flat textures, not reconstructed 3D models. Optional animated depth of field, compositor fog glow and cube-to-sphere shape-key morphs are supported. Particle bursts and animated horizontal texture masks are also supported. For arbitrary morphs or masks, build a custom scene; do not claim effects not implemented.
 
+## Minimal kinetic interface motion
+
+For sparse, action-led motion graphics, use `python scripts/kinetic_ui.py job.json --out-dir output/kinetic`. Read [minimal kinetic interface motion](references/kinetic-ui.md) for brand-neutral orbiting thumbnails, expanding action pills, click ripples, scrolling feature typography and aperture reveals. This is an original conceptual animation, not actual UI footage; adapt scene choreography to each brief.
+
 ## SaaS motion graphics
 
 For cinematic software launches and notification-led explainers, use `python scripts/saas_motion.py job.json --out-dir output/saas`. This original 9:16 renderer supports 10–30 seconds, a layered phone mockup, staggered notification cards, bright kinetic pivot, dark orbital glow, feature cards and brand reveal. Use a real screen image via `screen` when available; otherwise the device is a stylized concept, not a verified product demo. Supply original factual copy and verified feature labels; no reference assets or soundtrack are reused. Optional `music` is a licensed track; otherwise select `music_preset` from audio_studio. Timing cues are tied to scene boundaries, not claimed as detected external music beats.
