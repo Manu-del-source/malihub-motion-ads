@@ -9,13 +9,23 @@ Create original advertising films, reels, brand stories and video edits for any 
 
 Start with [cross-brand editing research](references/cross-brand-editing.md) for a cumulative source ledger, brand profile schema and style recipes. For non-MaliHub projects supply the brand object to campaign_film.py or use the brand-neutral timeline_editor.py and voice_first.py; never inherit MaliHub URLs, colors, currency or claims. The studio and fixed-stage listing renderers below are MaliHub-specific legacy routes.
 
+## Creative direction is not a template (required for every new job)
+
+This is an editing system, not a single ad generator. A new client brief must produce a fresh creative direction. Unless the user explicitly asks to reproduce a previous style, **do not run an existing example unchanged, copy its scene order, or inherit its palette, typography, music, asset selection or camera motion.** Fixed-stage, studio, interaction, kinetic UI, SaaS and workflow scripts are optional recipes, not mandatory outputs.
+
+1. Identify audience, objective, brand guidelines, factual message, assets and output format. Consider at least two visually distinct concepts and choose one for the brief.
+2. Write a new beat-by-beat storyboard with visual layout, asset, movement, transition, duration and sound cues. When revising an existing edit, change at least three creative axes (narrative order, framing, typography, pacing, animation, asset selection, audio direction) unless the user requests a narrow change. Honor mandatory brand colors; do not vary them just for novelty.
+3. For original layered motion graphics, use [storyboard motion](references/storyboard-motion.md): `python scripts/storyboard_motion.py new-job.json --out-dir output/new-film`. Author every scene, keyframe, layer and palette from scratch. For custom 3D, footage, advanced vector animation or masks, use the complementary engines or write a bespoke renderer. Do not force the brief into an existing template.
+4. Keep examples as demonstrations only. Same input should render reproducibly; creative diversity comes from a new authored job, not a random seed or swapping colors alone.
+5. Render the actual MP4, review playback and audio, compare against the intended creative direction and revise. Deliver the source storyboard along with the master when practical.
+
 ## Integrated commercial production
 
 Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. For footage edits, use `timeline_editor.py` with continuous `speed_ramp` curves and optional 2–3-frame temporal motion trails; use the exported clip frame marks to synchronize sound effects. See [timeline editing](references/timeline.md). Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
 
 ## Choose a style before rendering
 
-Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. For MaliHub listings, default to full-screen studio for product ads, editorial for typography-led reels, seasonal only when requested, and fixed-stage film structure when specifically wanted.
+Read [reference-driven editing](references/reference-driven-editing.md) for the inspiration ledger, editing style matrix, voice-first workflow and finish gates. Read [the editing playbook](references/editing-playbook.md) for editing techniques, footage, sound and quality checks. For MaliHub listings, choose the creative direction first. The studio, editorial, seasonal and fixed-stage recipes are optional when suited to the brief; do not use one just because the brand is MaliHub.
 
 For MaliHub studio/editorial/seasonal, prepare the listing JSON below, add `style`, `format` (default 9:16), and `features` (verified facts only), then run `python scripts/studio_film.py job.json --out-dir output/final`. Use `--preview` for half-resolution review. This renderer generates a 20-second video, cover, contact sheet and four caption drafts. Inspect the result before delivery. Do not claim advanced tools are installed without checking.
 
@@ -41,11 +51,11 @@ For custom camera choreography or high-end motion, read [3D motion direction](re
 
 ## Minimal kinetic interface motion
 
-For sparse, action-led motion graphics, use `python scripts/kinetic_ui.py job.json --out-dir output/kinetic`. Read [minimal kinetic interface motion](references/kinetic-ui.md) for brand-neutral orbiting thumbnails, expanding action pills, click ripples, scrolling feature typography and aperture reveals. This is an original conceptual animation, not actual UI footage; adapt scene choreography to each brief.
+For sparse, action-led motion graphics, use `python scripts/kinetic_ui.py job.json --out-dir output/kinetic`. Read [minimal kinetic interface motion](references/kinetic-ui.md) for brand-neutral orbiting thumbnails, expanding action pills, click ripples, scrolling feature typography and aperture reveals. This is a fixed conceptual animation, not actual UI footage. For different choreography use the storyboard engine or edit the renderer itself.
 
 ## Continuous workflow motion
 
-For visual input-to-result storytelling, use `python scripts/workflow_motion.py job.json --out-dir output/workflow`. Read [continuous workflow motion](references/workflow-motion.md). It animates typed input, cursor travel, progress counters, expanding result panels, staggered image tiles and selection focus. This complements the minimal kinetic interface style above; retain both. Use factual copy and label conceptual interfaces appropriately.
+For visual input-to-result storytelling, use `python scripts/workflow_motion.py job.json --out-dir output/workflow`. Read [continuous workflow motion](references/workflow-motion.md). It animates typed input, cursor travel, progress counters, expanding result panels, staggered image tiles and selection focus. This complements the minimal kinetic interface style above; retain both as fixed optional recipes. Do not use either as the default for all jobs. Use factual copy and label conceptual interfaces appropriately.
 
 ## SaaS motion graphics
 
