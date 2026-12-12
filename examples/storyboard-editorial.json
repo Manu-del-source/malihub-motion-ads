@@ -1,0 +1,17 @@
+{
+  "format": "9:16",
+  "audio": {"preset":"lofi","seed":14,"bpm":90},
+  "scenes": [
+    {"duration":2,"background":"#F2E9D8","layers":[
+      {"type":"ellipse","width":0.94,"height":0.53,"x":0.72,"y":0.35,"color":"#E3AC68","keyframes":{"x":[[0,-0.35],[0.9,0.72,"out"]]}},
+      {"type":"text","text":"CURATED / 01","font":"mono","size":0.041,"color":"#30251D","x":0.26,"y":0.16},
+      {"type":"text","text":"Finds\nworth\nkeeping.","font":"serif","align":"left","size":0.127,"color":"#30251D","x":0.43,"y":0.48,"keyframes":{"y":[[0,0.57],[0.65,0.48,"out"]],"opacity":[[0,0],[0.45,1]]}},
+      {"type":"rect","width":0.65,"height":0.004,"color":"#30251D","x":0.43,"y":0.77,"keyframes":{"scale":[[0,0.05],[0.9,1,"out"]]}}
+    ],"cues":[{"time":0.5,"effect":"whoosh","gain":0.1}]},
+    {"duration":2,"background":"#30251D","transition":"wipe-up","transition_duration":0.4,"layers":[
+      {"type":"text","text":"MaliHub","font":"serif","size":0.15,"color":"#F2E9D8","x":0.5,"y":0.46,"keyframes":{"opacity":[[0,0],[0.5,1]],"y":[[0,0.52],[0.7,0.46,"out"]]}},
+      {"type":"text","text":"Explore the marketplace","font":"sans","size":0.039,"color":"#E3AC68","y":0.58},
+      {"type":"ellipse","width":0.055,"height":0.031,"color":"#E3AC68","x":0.5,"y":0.7,"keyframes":{"scale":[[0,0.1],[0.7,1,"back"]]}}
+    ],"cues":[{"time":0.45,"effect":"chime","gain":0.15}]}
+  ]
+}
