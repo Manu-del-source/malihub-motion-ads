@@ -43,6 +43,10 @@ For custom camera choreography or high-end motion, read [3D motion direction](re
 
 For sparse, action-led motion graphics, use `python scripts/kinetic_ui.py job.json --out-dir output/kinetic`. Read [minimal kinetic interface motion](references/kinetic-ui.md) for brand-neutral orbiting thumbnails, expanding action pills, click ripples, scrolling feature typography and aperture reveals. This is an original conceptual animation, not actual UI footage; adapt scene choreography to each brief.
 
+## Continuous workflow motion
+
+For visual input-to-result storytelling, use `python scripts/workflow_motion.py job.json --out-dir output/workflow`. Read [continuous workflow motion](references/workflow-motion.md). It animates typed input, cursor travel, progress counters, expanding result panels, staggered image tiles and selection focus. This complements the minimal kinetic interface style above; retain both. Use factual copy and label conceptual interfaces appropriately.
+
 ## SaaS motion graphics
 
 For cinematic software launches and notification-led explainers, use `python scripts/saas_motion.py job.json --out-dir output/saas`. This original 9:16 renderer supports 10–30 seconds, a layered phone mockup, staggered notification cards, bright kinetic pivot, dark orbital glow, feature cards and brand reveal. Use a real screen image via `screen` when available; otherwise the device is a stylized concept, not a verified product demo. Supply original factual copy and verified feature labels; no reference assets or soundtrack are reused. Optional `music` is a licensed track; otherwise select `music_preset` from audio_studio. Timing cues are tied to scene boundaries, not claimed as detected external music beats.
