@@ -1,11 +1,16 @@
 # MaliHub Motion Ads
 
-A skill that turns one [MaliHub Kenya](https://malihubke.online) listing into a 30 second motion
-graphics film, plus captions and a cover.
+A reusable commercial motion design and video editing skill for any brand, not just MaliHub. Read [SKILL.md](SKILL.md) for the original-creative workflow and engine selection.
+
+For a new motion graphics concept, create a fresh layered storyboard with your own scene order, palette, typography, assets, keyframes and sound. See [storyboard motion](references/storyboard-motion.md). The examples demonstrate syntax, not default advertisements.
+
+```sh
+python scripts/storyboard_motion.py new-job.json --out-dir out/new-film
+```
+
+The original fixed MaliHub listing format below remains an optional legacy recipe.
 
 ![contact sheet](examples/jp-flask/contact_sheet.jpg)
-
-30 seconds. 1080x1350. Drawn frame by frame. No camera, no voiceover, no stock footage.
 
 ## New full-screen editor
 
@@ -46,8 +51,7 @@ KES 1,299.
 
 ## What it never does
 
-It does not post. It does not invent a price, a discount or a product fact. It does not put a person,
-a voice or stock footage in the film. Every price, name and claim comes from the listing page it read.
+It does not post. It does not invent a price, a discount or a product fact. The original fixed-stage renderer uses no person, voice or stock footage; other engines support authorized audio and footage. Every price, name and claim comes from the listing page it read.
 
 ## Structure
 
