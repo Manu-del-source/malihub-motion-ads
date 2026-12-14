@@ -1,0 +1,21 @@
+{
+  "format":"9:16",
+  "audio":{"preset":"house","seed":31,"bpm":124},
+  "scenes":[
+    {"duration":1,"background":"#18123C","layers":[
+      {"type":"text","text":"MaliHub","size":0.14,"color":"#BFFF44","keyframes":{"scale":[[0,0.15],[0.45,1,"back"]],"rotation":[[0,-12],[0.5,0,"out"]]}},
+      {"type":"rect","color":"#BFFF44","width":0.22,"height":0.012,"x":0.5,"y":0.64,"keyframes":{"x":[[0,-0.2],[0.8,1.2,"linear"]]}}
+    ],"cues":[{"time":0.4,"effect":"hit","gain":0.2}]},
+    {"duration":1.5,"background":"#BFFF44","layers":[
+      {"type":"rect","width":0.5,"height":0.24,"color":"#18123C","radius":0.05,"x":0.28,"y":0.35,"keyframes":{"x":[[0,-0.4],[0.5,0.28,"back"]],"rotation":[[0,-25],[0.5,-8,"out"]]}},
+      {"type":"rect","width":0.55,"height":0.25,"color":"#552BFF","radius":0.05,"x":0.68,"y":0.44,"keyframes":{"x":[[0,1.4],[0.65,0.68,"out"]],"rotation":[[0,30],[0.65,8,"out"]]}},
+      {"type":"text","text":"EXPLORE","size":0.135,"color":"#18123C","y":0.72,"keyframes":{"y":[[0,1.1],[0.65,0.72,"back"]]}},
+      {"type":"text","text":"A WORLD OF FINDS","font":"mono","size":0.045,"color":"#18123C","y":0.81,"start":0.4}
+    ],"cues":[{"time":0.15,"effect":"pop"},{"time":0.65,"effect":"click"}]},
+    {"duration":1.5,"background":"#552BFF","transition":"dissolve","transition_duration":0.15,"layers":[
+      {"type":"ellipse","width":0.95,"height":0.535,"stroke":"#BFFF44","stroke_width":0.012,"keyframes":{"scale":[[0,0.1],[0.5,1.0,"out"],[1.5,1.1,"linear"]]}},
+      {"type":"text","text":"SHOP\nYOUR WAY","size":0.115,"color":"#FFFFFF","keyframes":{"scale":[[0,0.75],[0.4,1,"back"]]}},
+      {"type":"text","text":"MaliHub","font":"mono","size":0.045,"color":"#BFFF44","y":0.8}
+    ],"cues":[{"time":0.2,"effect":"rise","gain":0.12}]}
+  ]
+}
