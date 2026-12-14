@@ -22,9 +22,21 @@ EASE = {
 DEFAULTS = {"x": .5, "y": .5, "scale": 1, "rotation": 0, "opacity": 1}
 
 
+FONT_DIR = Path(__file__).resolve().parent.parent / "fonts"
+WEIGHT_FONTS = {"display-light": "Light", "display": "Regular",
+                "display-medium": "Medium", "display-bold": "Bold"}
+
+
 def font(spec, size, root):
     aliases = {"sans": "DejaVuSans.ttf", "bold": "DejaVuSans-Bold.ttf",
                "serif": "DejaVuSerif.ttf", "mono": "DejaVuSansMono.ttf"}
+    if spec in WEIGHT_FONTS:
+        path = FONT_DIR / "SpaceGrotesk.ttf"
+        if not path.exists():
+            raise ValueError("Bundled display font missing: fonts/SpaceGrotesk.ttf")
+        f = ImageFont.truetype(str(path), size)
+        f.set_variation_by_name(WEIGHT_FONTS[spec])
+        return f
     if spec in aliases:
         return ImageFont.truetype(aliases[spec], size)
     return ImageFont.truetype(str(root / spec), size)

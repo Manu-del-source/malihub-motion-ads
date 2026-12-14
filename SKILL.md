@@ -57,6 +57,24 @@ For sparse, action-led motion graphics, use `python scripts/kinetic_ui.py job.js
 
 For visual input-to-result storytelling, use `python scripts/workflow_motion.py job.json --out-dir output/workflow`. Read [continuous workflow motion](references/workflow-motion.md). It animates typed input, cursor travel, progress counters, expanding result panels, staggered image tiles and selection focus. This complements the minimal kinetic interface style above; retain both as fixed optional recipes. Do not use either as the default for all jobs. Use factual copy and label conceptual interfaces appropriately.
 
+## Mixing designs, not re-skinning one
+
+The failure mode this section exists to prevent: every new brief comes out as the same film with a different colour. Palette swaps are not variety.
+
+For each new brief, run `python scripts/design_mix.py brief.json --out-dir output/<slug> --render`. It composes a direction the brief has not used before: palette family, type system, hook grammar, end-card grammar, text alignment, image treatment (matte panel or bleed), beat count, transition mix and the set of scene builders. It writes `storyboard.json` (rendered by `storyboard_motion.py`), `direction.json` (what it chose, for the report) and `ledger` state so the next run cannot repeat the last look: the previous family, hook, end card and builders are excluded, and a geometry fingerprint rejects any candidate whose layout overlaps the last two films by more than a hair.
+
+Brief schema:
+```json
+{"brand":"MaliHub","format":"9:16","duration":15,"hook":"Real listings. Real prices.",
+ "cta":"malihubke.online","music_preset":"house",
+ "items":[{"name":"Edenberg 15-Piece Cookware Set","price":"KES 14,950","image":"cookware.webp"}]}
+```
+Three or more verified products are required, with the listing's own photo and its exact KES price. `--ledger` defaults to `output/.design-ledger.json`; keep it, it is what stops the repeats. `--seed` reproduces a specific direction.
+
+Rules that still apply: product photos are contained inside a panel rather than cropped, so a wide shot is never sliced; text ink is chosen per surface (`ink_on`) instead of assumed; accent rules grow rather than slide, so no frame catches a bar half off the canvas; prices never drop below the price floor. After rendering, inspect frames: the generator gets geometry right far more often than it gets taste right, and a hero photo that reads badly in a matte panel still needs a different scene, which means editing the storyboard by hand.
+
+What this is not: a guarantee of a good ad. It is a guarantee that two consecutive ads are different films, and that the boring geometry failures are caught before you look. The `design_mix` builders keep the copy factual; they invent no reviews, metrics or prices.
+
 ## SaaS motion graphics
 
 For cinematic software launches and notification-led explainers, use `python scripts/saas_motion.py job.json --out-dir output/saas`. This original 9:16 renderer supports 10–30 seconds, a layered phone mockup, staggered notification cards, bright kinetic pivot, dark orbital glow, feature cards and brand reveal. Use a real screen image via `screen` when available; otherwise the device is a stylized concept, not a verified product demo. Supply original factual copy and verified feature labels; no reference assets or soundtrack are reused. Optional `music` is a licensed track; otherwise select `music_preset` from audio_studio. Timing cues are tied to scene boundaries, not claimed as detected external music beats.

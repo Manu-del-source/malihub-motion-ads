@@ -34,3 +34,7 @@ Two deliberately different 4-second demos (not finished campaigns) use the same 
 ## Boundaries
 
 This is a layered 2D compositor, not a footage editor, particle simulator, 3D renderer, or automatic creative director. For custom masks, animated paths beyond independent tracks, true 3D, footage speed ramps, or generated visuals beyond these primitives, build a brief-specific scene with the existing complementary engines. Preserve fixed recipes for users who explicitly request them.
+
+## Varying the direction between briefs
+
+`design_mix.py` sits in front of this renderer. It picks a palette family, type system, hook grammar, end-card grammar, alignment, image treatment, beat count and builder set that the previous films did not use, then writes the storyboard this renderer consumes. Use it when the brief is a new ad, not a revision: the point is that consecutive films differ in structure, not just colour. Reproducing a previous film is still a deliberate choice, made with `--seed`.
