@@ -19,6 +19,12 @@ This is an editing system, not a single ad generator. A new client brief must pr
 4. Keep examples as demonstrations only. Same input should render reproducibly; creative diversity comes from a new authored job, not a random seed or swapping colors alone.
 5. Render the actual MP4, review playback and audio, compare against the intended creative direction and revise. Deliver the source storyboard along with the master when practical.
 
+## Continuous motif and editorial motion
+
+For portfolio, brand journey and product storytelling with a recurring visual anchor (a dot, cursor, logo fragment, product silhouette or custom symbol), use the continuous-motion features in [storyboard motion](references/storyboard-motion.md). Track the anchor through the entire film instead of restarting it at each scene. Design a connected series of reveals, transformations, match cuts and changes in scale. Use cubic paths, animated masks, nonuniform scaling, glow and optional 3–9 sample shutter blur. Match the movement to verified musical accents or spoken phrases when authorized audio exists. Use the new `global_layers` timeline and custom layer paths; for true vector shape morphs or 3D use the complementary engines. A reference is a technique study, not a template or permission to copy the source assets or soundtrack.
+
+Reference ledger: [Hammad Mahmood's design journey](https://www.instagram.com/reel/DhS1ZsAio9S/) — visually inspected, muted; the recurring orange dot, bold editorial type, interface selection frames, product cards, glowing control and milestone layouts demonstrate continuity through varied compositions. Do not copy the creator's artwork, claims, palette or sound. Choose an original visual anchor and story for every brand.
+
 ## Integrated commercial production
 
 Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. For footage edits, use `timeline_editor.py` with continuous `speed_ramp` curves and optional 2–3-frame temporal motion trails; use the exported clip frame marks to synchronize sound effects. See [timeline editing](references/timeline.md). Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
