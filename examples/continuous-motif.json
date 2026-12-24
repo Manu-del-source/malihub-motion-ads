@@ -1,0 +1,32 @@
+{
+  "format":"9:16",
+  "motion_blur_samples":3,
+  "shutter":0.7,
+  "scenes":[
+    {"duration":1.5,"background":"#101B30","layers":[
+      {"type":"text","text":"FROM\nIDEA","font":"bold","size":0.14,"color":"#F4F7FE","x":0.39,"y":0.34,"align":"left","reveal_mode":"up","keyframes":{"reveal":[[0,0],[0.45,1,"out"]]}},
+      {"type":"text","text":"A small beginning.","font":"sans","size":0.045,"color":"#AAB9D4","x":0.5,"y":0.75}
+    ]},
+    {"duration":1.5,"background":"#DCE8F6","transition":"wipe-left","transition_duration":0.3,"layers":[
+      {"type":"text","text":"TO\nACTION","font":"bold","size":0.135,"color":"#101B30","x":0.36,"y":0.23,"align":"left","keyframes":{"reveal":[[0,0],[0.55,1,"out"]]}},
+      {"type":"rect","width":0.81,"height":0.25,"radius":0.045,"color":"#FFFFFF","x":0.5,"y":0.61,"keyframes":{"scale_y":[[0,0.05],[0.5,1,"out"]]}},
+      {"type":"rect","width":0.42,"height":0.012,"radius":0.008,"color":"#B3C7DF","x":0.52,"y":0.56},
+      {"type":"rect","width":0.32,"height":0.012,"radius":0.008,"color":"#B3C7DF","x":0.47,"y":0.61},
+      {"type":"rect","width":0.48,"height":0.012,"radius":0.008,"color":"#B3C7DF","x":0.55,"y":0.66}
+    ]},
+    {"duration":1.5,"background":"#101B30","transition":"dissolve","transition_duration":0.2,"layers":[
+      {"type":"ellipse","width":0.7,"height":0.394,"stroke":"#314966","stroke_width":0.004,"x":0.5,"y":0.41,"keyframes":{"scale":[[0,0.6],[0.6,1,"out"]]}},
+      {"type":"text","text":"MAKE IT\nMOVE.","font":"bold","size":0.122,"color":"#F4F7FE","y":0.71,"keyframes":{"y":[[0,0.83],[0.5,0.71,"out"]],"opacity":[[0,0],[0.45,1]]}}
+    ]}
+  ],
+  "global_layers":[
+    {"type":"rect","width":0.09,"height":0.050625,"radius":0.025,"color":"#27B8EB","glow":{"color":"#27B8EB","radius":0.035,"strength":0.9},
+      "path":[
+        {"end":1.0,"points":[[0.2,0.54],[0.3,0.42],[0.7,0.44],[0.78,0.51]],"ease":"smooth"},
+        {"end":2.1,"points":[[0.78,0.51],[0.96,0.75],[0.19,0.76],[0.2,0.56]],"ease":"smooth"},
+        {"end":2.7,"points":[[0.2,0.56],[0.2,0.57],[0.2,0.62],[0.2,0.66]],"ease":"smooth"},
+        {"end":3.5,"points":[[0.2,0.66],[0.12,0.3],[0.52,0.17],[0.5,0.41]],"ease":"out"}
+      ],
+      "keyframes":{"scale_x":[[0,1],[1.2,1.5],[1.65,0.85],[2.7,0.85],[3.5,2.6],[4.5,2.6]],"scale_y":[[0,1],[1.2,0.75],[1.65,0.85],[2.7,0.85],[3.5,2.6],[4.5,2.6]],"rotation":[[0,-15],[1,5],[2.1,0],[3.5,45],[4.5,45]]}}
+  ]
+}
