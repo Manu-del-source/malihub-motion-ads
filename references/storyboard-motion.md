@@ -38,3 +38,25 @@ This is a layered 2D compositor, not a footage editor, particle simulator, 3D re
 ## Varying the direction between briefs
 
 `design_mix.py` sits in front of this renderer. It picks a palette family, type system, hook grammar, end-card grammar, alignment, image treatment, beat count and builder set that the previous films did not use, then writes the storyboard this renderer consumes. Use it when the brief is a new ad, not a revision: the point is that consecutive films differ in structure, not just colour. Reproducing a previous film is still a deliberate choice, made with `--seed`.
+
+
+## Continuous visual motif (new)
+
+Use a recurring symbol or object as a visual protagonist. Plan the path over the full duration first, then compose individual scenes around its arrival and departure. Example: a small accent becomes a selection marker, guides the eye through an interface, then expands into an abstract brand mark. Do not reuse this sequence automatically.
+
+- `global_layers`: same layer schema as scene layers, but `start`, `end`, paths and keyframes use absolute film seconds. These layers draw over the completed scene transition and never reset at a cut.
+- `path`: array of contiguous cubic Bezier segments, each `{"end":1.5,"points":[[0.2,0.4],[0.3,0.1],[0.7,0.8],[0.8,0.5]],"ease":"smooth"}`. Coordinates use normalized canvas fractions. First segment begins at zero; each later segment begins at the previous end, with the same endpoint. Do not mix paths and x/y keyframes. Hold the final point afterward.
+- `scale_x`, `scale_y`: independently animated positive axis multipliers, enabling stretch, squash and expansion. Combine with rotation and scale. This is affine transformation, not general vector path morphing.
+- `reveal`: animated 0–1 visible fraction of sprite, with `reveal_mode` left, right, up, down or radial. The mask travels with the sprite.
+- `glow`: optional object `{"color":"#27B8EB","radius":0.035,"strength":0.9}`. Radius is relative to width; glow follows the alpha mask. Use selectively so details stay crisp.
+- `motion_blur_samples`: 1 (off) to 9 (temporal samples), `shutter`: 0–1 fraction of a frame. Scene motion and persistent layers are sampled separately, with no cross-cut ghosting of scene-local layers. More samples cost more rendering time.
+- `--visual-only`: export visuals.mp4 without audio; useful for review before authoring sound cues. Use authorized supplied audio or an available sound generator for a final mix; do not reuse a reference reel's audio.
+
+Run the original, brand-neutral technical demo (4.5 seconds, not a finished advertisement):
+
+```sh
+python scripts/storyboard_motion.py examples/continuous-motif.json --out-dir out/motif --visual-only
+python -m unittest discover -s tests -p test_continuous_motif.py
+```
+
+Quality gate: inspect the cut on both sides at frame-level, check that the recurring object never jumps or duplicates, avoid empty frames, validate legibility at phone scale, and use actual playback to judge timing. A persistent overlay is not a substitute for art direction or a proper custom vector morph.
