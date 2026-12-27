@@ -1,9 +1,9 @@
 {
   "duration": 1.5,
   "fps": 12,
-  "width": 480,
-  "height": 854,
-  "samples": 24,
+  "width": 360,
+  "height": 640,
+  "samples": 12,
   "lens": 43,
   "background": "#02040A",
   "camera": [
@@ -320,5 +320,11 @@
         }
       ]
     }
-  ]
+  ],
+  "camera_up": [
+    0,
+    1,
+    0
+  ],
+  "denoise": false
 }
