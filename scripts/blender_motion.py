@@ -4,7 +4,7 @@ Run: blender -b -t 4 --python blender_motion.py -- job.json output_dir [--previe
 import argparse,json,math,sys,random
 from pathlib import Path
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 def rgba(value):
     if isinstance(value,str):
@@ -157,7 +157,16 @@ def main(job,out,preview):
     bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam
     cam.data.lens=float(j.get('lens',43))
     for k in j['camera']:
-        cam.location=k['location'];cam.rotation_euler=(Vector(k.get('target',[0,0,0]))-cam.location).to_track_quat('-Z','Y').to_euler()
+        cam.location=k['location']
+        direction=(Vector(k.get('target',[0,0,0]))-cam.location).normalized()
+        if 'camera_up' in j:
+            up=Vector(j['camera_up'])
+            right=direction.cross(up)
+            if right.length<1e-6:raise ValueError('Camera up must not be parallel to view direction')
+            right.normalize();up=right.cross(direction).normalized()
+            cam.rotation_euler=Matrix((right,up,-direction)).transposed().to_euler()
+        else:
+            cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
         f=1+round(k['time']*fps);cam.keyframe_insert(data_path='location',frame=f);cam.keyframe_insert(data_path='rotation_euler',frame=f)
     advanced(scene,cam,j,fps)
     for item in j['objects']:
