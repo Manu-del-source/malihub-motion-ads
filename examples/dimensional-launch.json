@@ -1,0 +1,330 @@
+{
+  "duration": 1.5,
+  "fps": 12,
+  "width": 360,
+  "height": 640,
+  "samples": 12,
+  "lens": 43,
+  "background": "#02040A",
+  "camera": [
+    {
+      "time": 0,
+      "location": [
+        0.8,
+        -1.4,
+        11
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 1.5,
+      "location": [
+        -0.8,
+        -1.1,
+        11
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "location": [
+        -3,
+        -3,
+        6
+      ],
+      "energy": 288.0,
+      "size": 4,
+      "color": "#8BBCFF"
+    },
+    {
+      "location": [
+        4,
+        2,
+        5
+      ],
+      "energy": 352.0,
+      "size": 3,
+      "color": "#D3A7FF"
+    },
+    {
+      "location": [
+        0,
+        4,
+        7
+      ],
+      "energy": 256.0,
+      "size": 3,
+      "color": "#FFFFFF"
+    }
+  ],
+  "objects": [
+    {
+      "name": "signal",
+      "type": "arc",
+      "radius": 1.18,
+      "thickness": 0.065,
+      "sweep": 285,
+      "rise": 0.4,
+      "color": "#245CFF",
+      "material": {
+        "emission": 2.6
+      },
+      "trim_end": [
+        {
+          "time": 0,
+          "value": 0.1
+        },
+        {
+          "time": 0.8,
+          "value": 1
+        }
+      ],
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            0.3,
+            0.32
+          ],
+          "rotation": [
+            8,
+            12,
+            -70
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            0.3,
+            0.32
+          ],
+          "rotation": [
+            8,
+            -12,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "name": "signal2",
+      "type": "arc",
+      "radius": 1.52,
+      "thickness": 0.035,
+      "sweep": 210,
+      "rise": 0.2,
+      "color": "#C955FF",
+      "material": {
+        "emission": 1.8
+      },
+      "trim_end": [
+        {
+          "time": 0,
+          "value": 0
+        },
+        {
+          "time": 1,
+          "value": 1
+        }
+      ],
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            0.3,
+            0.55
+          ],
+          "rotation": [
+            -15,
+            5,
+            20
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            0.3,
+            0.55
+          ],
+          "rotation": [
+            15,
+            -5,
+            -55
+          ]
+        }
+      ]
+    },
+    {
+      "name": "core",
+      "type": "orb",
+      "radius": 0.45,
+      "color": "#ABC8FF",
+      "material": {
+        "metallic": 0.1,
+        "roughness": 0.16,
+        "emission": 0.4,
+        "transmission": 0.7
+      },
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            0.3,
+            0.5
+          ],
+          "scale": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            0.3,
+            0.7
+          ],
+          "scale": [
+            1.15,
+            1.15,
+            1.15
+          ]
+        }
+      ]
+    },
+    {
+      "name": "headline",
+      "type": "text",
+      "text": "CONNECTED",
+      "font_size": 0.42,
+      "color": "#E6EAFE",
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            2.4,
+            0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            2.4,
+            0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "card",
+      "size": [
+        2.7,
+        0.78
+      ],
+      "depth": 0.15,
+      "color": "#334575",
+      "material": {
+        "metallic": 0.15,
+        "roughness": 0.18,
+        "transmission": 0.55
+      },
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            -2.25,
+            0.1
+          ],
+          "rotation": [
+            0,
+            0,
+            -8
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            -1.9,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "panel_text",
+      "type": "text",
+      "text": "ONE WORKFLOW",
+      "font_size": 0.23,
+      "color": "#FFFFFF",
+      "keys": [
+        {
+          "time": 0,
+          "location": [
+            0,
+            -2.25,
+            0.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 1.5,
+          "location": [
+            0,
+            -1.9,
+            0.45
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "camera_up": [
+    0,
+    1,
+    0
+  ],
+  "denoise": false
+}
