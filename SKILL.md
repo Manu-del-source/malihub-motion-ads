@@ -25,6 +25,12 @@ For portfolio, brand journey and product storytelling with a recurring visual an
 
 Reference ledger: [Hammad Mahmood's design journey](https://www.instagram.com/reel/DhS1ZsAio9S/) — visually inspected, muted; the recurring orange dot, bold editorial type, interface selection frames, product cards, glowing control and milestone layouts demonstrate continuity through varied compositions. Do not copy the creator's artwork, claims, palette or sound. Choose an original visual anchor and story for every brand.
 
+## Cinematic dimensional software launches
+
+Reference: [TheJimmy.Vision product launch reel](https://www.instagram.com/reel/DhbdF4bxNL9/) (visually inspected from the filmed laptop display, muted). The inner launch film juxtaposes dimensional feature tiles, luminous curved geometry, abstract color fields and interactive-looking controls. Distinguish the filmed laptop wrapper from the actual software launch animation. Apply the underlying visual techniques to original campaign concepts, not the source brand, artwork, exact layout, voice or music.
+
+For a brief calling for dimensional motion, prefer real 3D geometry and camera movement for hero shots; mix with legible original UI demonstrations, dynamic typography and verified product benefits. Use the [3D motion guide](references/motion3d.md) for independently animated 3D arcs, curve stroke trims, glass-like transmissive materials, emissive surfaces, colored lights and camera choreography. Select a palette from the client's brand. For real screen workflows use authorized captures and factual actions, and clearly distinguish conceptual UI. Never claim a video is rendered if only previews exist. Use a new shot design for each brief.
+
 ## Integrated commercial production
 
 Read [creative production and finishing](references/production-finishing.md) before creating a new campaign. Select a style based on the brief, design original scene choreography, and render visuals using the appropriate engine. Use `python scripts/finish_ad.py finish.json --out-dir output/master` for renderer-neutral frame-aligned music and sound effects, optional verified narration, final MP4 and technical checks. For footage edits, use `timeline_editor.py` with continuous `speed_ramp` curves and optional 2–3-frame temporal motion trails; use the exported clip frame marks to synchronize sound effects. See [timeline editing](references/timeline.md). Review the actual export with sound and inspect frames before delivery; technical checks alone do not establish quality.
