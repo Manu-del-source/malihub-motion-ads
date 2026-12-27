@@ -26,3 +26,18 @@ Objects: card/device (beveled shell, optional image texture; choose dimensions m
 - Object type `particles`: supply transform keys plus count (1–120), radius, color, spread, start, stagger, life and optional seed. The burst uses deterministic individual 3D objects with animated trajectories and scale, not a physical fluid simulation.
 - On a textured card/device, set `"reveal":[{"time":0,"value":0},{"time":0.8,"value":1}]` to animate a local horizontal shader mask. This reveals the image, not the shell.
 - Join exported shots with timeline_editor.py: circleopen, circleclose, radial, hblur, diagtl and squeezev are available in addition to previous transitions. Rebuild a continuous master audio bed across shot joins instead of retaining muted source audio. Choose a cut or motivated transition rather than using every effect.
+
+
+## Dimensional shape and material controls
+
+- `type: "arc"`: actual 3D beveled curve, `radius`, `thickness`, `sweep` (signed degrees, up to 1440), `start_angle` (degrees), `rise` (world units, for a helix). Transform the object independently using normal keys. `trim_start` and `trim_end` each accept ordered {time,value} keyframes (0–1), animating the visible curve itself.
+- Optional `material` on arc, orb, card and device: color, metallic, roughness, transmission, ior, emission. Transmission provides actual physically shaded translucent geometry in Cycles; inspect light, exposure and reflections instead of calling a plain translucent graphic true 3D glass. A card's image texture remains separate.
+- Area lights accept optional `color` hex in addition to location/energy/size.
+- `--visual-only` renders a silent MP4 for inspection without calling audio_studio. For a finished soundtrack, choose original or authorized audio independently of the reference, and conform it to the rendered timing.
+
+```sh
+python scripts/render_motion3d.py examples/dimensional-launch.json --out-dir out/dimension-preview --preview
+python scripts/render_motion3d.py examples/dimensional-launch.json --out-dir out/dimension-test --visual-only
+```
+
+The 1.5-second example is an original brand-neutral capability test at 480×854 / 12 fps, not a finished commercial. For a delivered film author new geometry, object trajectories, camera, lighting and typography; use a sufficient resolution, frame rate and samples. Avoid automatically repeating the technical demo. For abstract gradient fields, complex mesh deformation or advanced custom shaders, build a custom Blender scene or a dedicated 2D compositor and review the result. The new arc type is not a general-purpose vector morph engine.
