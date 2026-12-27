@@ -32,7 +32,7 @@ Objects: card/device (beveled shell, optional image texture; choose dimensions m
 
 - `type: "arc"`: actual 3D beveled curve, `radius`, `thickness`, `sweep` (signed degrees, up to 1440), `start_angle` (degrees), `rise` (world units, for a helix). Transform the object independently using normal keys. `trim_start` and `trim_end` each accept ordered {time,value} keyframes (0–1), animating the visible curve itself.
 - Optional `material` on arc, orb, card and device: color, metallic, roughness, transmission, ior, emission. Transmission provides actual physically shaded translucent geometry in Cycles; inspect light, exposure and reflections instead of calling a plain translucent graphic true 3D glass. A card's image texture remains separate.
-- Area lights accept optional `color` hex in addition to location/energy/size.
+- Optional top-level camera_up (e.g. [0,1,0] for an XY-facing layout) holds a stable horizon as the camera moves; avoid a vector parallel to the viewing direction.\n- Area lights accept optional `color` hex in addition to location/energy/size.
 - `--visual-only` renders a silent MP4 for inspection without calling audio_studio. For a finished soundtrack, choose original or authorized audio independently of the reference, and conform it to the rendered timing.
 
 ```sh
@@ -40,4 +40,4 @@ python scripts/render_motion3d.py examples/dimensional-launch.json --out-dir out
 python scripts/render_motion3d.py examples/dimensional-launch.json --out-dir out/dimension-test --visual-only
 ```
 
-The 1.5-second example is an original brand-neutral capability test at 480×854 / 12 fps, not a finished commercial. For a delivered film author new geometry, object trajectories, camera, lighting and typography; use a sufficient resolution, frame rate and samples. Avoid automatically repeating the technical demo. For abstract gradient fields, complex mesh deformation or advanced custom shaders, build a custom Blender scene or a dedicated 2D compositor and review the result. The new arc type is not a general-purpose vector morph engine.
+The 1.5-second example is an original brand-neutral capability test at 360×640 / 12 fps, not a finished commercial. For a delivered film author new geometry, object trajectories, camera, lighting and typography; use a sufficient resolution, frame rate and samples. Avoid automatically repeating the technical demo. For abstract gradient fields, complex mesh deformation or advanced custom shaders, build a custom Blender scene or a dedicated 2D compositor and review the result. The new arc type is not a general-purpose vector morph engine.
